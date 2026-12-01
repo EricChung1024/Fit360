@@ -17,9 +17,9 @@
 
 | 角色 | 可以做 |
 | --- | --- |
-| `Marketing`（行銷專員） | 看名單、成效、月報，匯入資料 |
-| `MarketingManager`（行銷主管） | 看名單、成效、月報 |
-| `StoreManager`（店長） | 只看自己分館的名單與月報（token 帶 `branch`） |
+| `Marketing`（行銷專員 S01、S02） | 看名單、成效、月報，匯入資料 |
+| `MarketingManager`（行銷主管 S03） | 看名單、成效、月報 |
+| `StoreManager`（店長 S04–S08） | 只看自己分館的名單與月報（token 帶 `branch`） |
 
 ## API
 
@@ -28,8 +28,8 @@
 | GET | `/api/care/daily?date=2026-11-02` | 當天關懷名單（含不發原因、訊息草稿） |
 | GET | `/api/care/effectiveness?year=2026&month=10&asOf=2026-11-02` | 逐筆成效 |
 | GET | `/api/reports/monthly?year=2026&month=10&asOf=2026-11-02[&branch=信義館]` | 月報（無姓名手機） |
-| POST | `/api/admin/import` | 從 `Import__Directory` 匯入 CSV |
-| POST | `/api/auth/dev-token` | 僅 Development：發測試用 JWT |
+| POST | `/api/admin/import` | 從 `Import__Directory` 匯入全部素材，回傳匯入檢查報告 |
+| POST | `/api/auth/dev-token` | 僅 Development：用人員編號（如 `{"staffId":"S01"}`）換測試用 JWT，權限依職務 |
 
 ## 指標公式
 
@@ -40,14 +40,20 @@
 ## 本機執行
 
 1. 安裝 .NET 8 SDK、PostgreSQL（或用 Supabase）
-2. 把雲端「參考資料」各表匯出 CSV 放到 `data/`：`members / purchases / checkins / pt / consent / sends / line.csv`
+2. 把雲端「參考資料」的素材放進同一個資料夾，**原始檔名即可**，.csv 或 .xlsx 都行：
+   會員名冊、到店紀錄_*、會籍購買紀錄_*、私教上課紀錄_*、同意與退訂紀錄、發送紀錄_*（可多個月）、LINE綁定對照表、分館與人員.xlsx
 3. 設定環境變數（見 `.env.example`），然後：
 
 ```
 dotnet tool restore
-dotnet run --project src/Fit360.Api     # 啟動時自動套用資料庫 migration
-dotnet test                             # 有 data/ 與 data/expected/ 時會跑對照測試
+dotnet run --project src/Fit360.Api -- import <素材資料夾>   # 建表＋匯入，印出匯入檢查報告
+dotnet run --project src/Fit360.Api                          # 啟動 API
+dotnet test                                                  # 有 data/ 時會跑對照測試
 ```
+
+匯入檢查報告會列出：每個檔讀了幾列、修正了哪些格式（民國年、手機 +886／少 0 等）、轉館會員、名冊到期日跟購買紀錄不符、櫃台備註含健康資訊或可疑指示、2/29 生日等。報告只列會員編號，不列姓名、手機與備註內容。
+
+訪談逐字稿與題目不是「資料」，而是規則的來源：規則寫在 `src/Fit360.Application`，程式註解標出逐字稿時間點。
 
 ## 部署（建議）
 

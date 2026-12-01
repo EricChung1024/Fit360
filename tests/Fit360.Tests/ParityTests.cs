@@ -72,3 +72,24 @@ public class ParityTests
         Assert.Equal(34, branch.ByType.Single(r => r.Key == "合計").Sent);
     }
 }
+
+public class ImportTests
+{
+    [Fact]
+    public void 全部素材都能讀進來並產出檢查報告()
+    {
+        var d = TestData.Data;
+        if (d is null) return;
+        Assert.Equal(800, d.Members.Count);
+        Assert.Equal(14285, d.CheckIns.Count);
+        Assert.Equal(5, d.Branches.Count);
+        Assert.Equal(8, d.Staff.Count);
+        Assert.Equal(new[] { "行銷專員", "行銷專員", "行銷主管" }, d.Staff.Take(3).Select(s => s.Title));
+        var check = d.Report.Checks.ToDictionary(c => c.Item);
+        Assert.Equal(10, check["轉館會員（在名冊以外的分館打卡）"].Count);
+        Assert.Equal(new[] { "M0072", "M0549" }, check["名冊到期日跟最新購買紀錄不同"].SampleMemberIds);
+        Assert.Equal(new[] { "M0083" }, check["櫃台備註含可疑指示"].SampleMemberIds);
+        Assert.Equal(0, check["紀錄裡有、名冊沒有的會員"].Count);
+        Assert.True(d.Report.Fixes["生日民國年轉西元"] > 0);
+    }
+}

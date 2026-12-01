@@ -96,3 +96,24 @@ public class LineBinding
     public string MemberId { get; set; } = "";
     public string? LineUserId { get; set; }
 }
+
+public class Branch
+{
+    public string Name { get; set; } = "";
+    public string Area { get; set; } = "";
+    public string Phone { get; set; } = "";
+    public string OpeningHours { get; set; } = "";
+    public string ManagerName { get; set; } = "";
+}
+
+/// <summary>人員：系統權限依「職務」定義，不依人名（分館與人員.xlsx 註記）。</summary>
+public class Staff
+{
+    public string StaffId { get; set; } = "";
+    public string Name { get; set; } = "";
+    /// <summary>行銷專員／行銷主管／店長</summary>
+    public string Title { get; set; } = "";
+    /// <summary>總部，或店長所屬分館</summary>
+    public string Unit { get; set; } = "";
+    public string Duty { get; set; } = "";
+}

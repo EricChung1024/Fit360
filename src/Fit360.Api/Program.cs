@@ -41,7 +41,18 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
+{
     scope.ServiceProvider.GetRequiredService<Fit360DbContext>().Database.Migrate();
+    // 指令列匯入（第一次建資料、或排程每天匯入）：dotnet run --project src/Fit360.Api -- import <資料夾>
+    if (args.Length >= 2 && args[0] == "import")
+    {
+        var report = await scope.ServiceProvider.GetRequiredService<ICareDataRepository>().ImportCsvAsync(args[1]);
+        foreach (var f in report.Files) Console.WriteLine($"讀入 {f.Table}：{f.File}（{f.Rows} 列）");
+        foreach (var (k, v) in report.Fixes) Console.WriteLine($"格式修正 {k}：{v} 筆");
+        foreach (var c in report.Checks) Console.WriteLine($"檢查 {c.Item}：{c.Count}");
+        return;
+    }
+}
 
 if (app.Environment.IsDevelopment())
 {

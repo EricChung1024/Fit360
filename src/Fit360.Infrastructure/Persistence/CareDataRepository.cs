@@ -7,7 +7,7 @@ namespace Fit360.Infrastructure.Persistence;
 public interface ICareDataRepository
 {
     Task<CareSnapshot> LoadSnapshotAsync(CancellationToken ct = default);
-    Task<int> ImportCsvAsync(string directory, CancellationToken ct = default);
+    Task<ImportReport> ImportCsvAsync(string directory, CancellationToken ct = default);
 }
 
 public sealed class CareDataRepository : ICareDataRepository
@@ -25,16 +25,17 @@ public sealed class CareDataRepository : ICareDataRepository
         await _db.LineBindings.AsNoTracking().ToListAsync(ct));
 
     /// <summary>整批重新匯入：清空舊資料後寫入（在同一個交易裡）。</summary>
-    public async Task<int> ImportCsvAsync(string directory, CancellationToken ct = default)
+    public async Task<ImportReport> ImportCsvAsync(string directory, CancellationToken ct = default)
     {
         var data = CsvImporter.Load(directory);
         await using var tx = await _db.Database.BeginTransactionAsync(ct);
-        foreach (var table in new[] { "members", "purchases", "check_ins", "pt_sessions", "consent_events", "care_message_logs", "line_bindings" })
+        foreach (var table in new[] { "members", "purchases", "check_ins", "pt_sessions", "consent_events", "care_message_logs", "line_bindings", "branches", "staff" })
             await _db.Database.ExecuteSqlRawAsync($"DELETE FROM {table}", ct);
         _db.AddRange(data.Members); _db.AddRange(data.Purchases); _db.AddRange(data.CheckIns);
         _db.AddRange(data.Pt); _db.AddRange(data.Consents); _db.AddRange(data.Sends); _db.AddRange(data.Bindings);
-        var n = await _db.SaveChangesAsync(ct);
+        _db.AddRange(data.Branches); _db.AddRange(data.Staff);
+        await _db.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
-        return n;
+        return data.Report;
     }
 }

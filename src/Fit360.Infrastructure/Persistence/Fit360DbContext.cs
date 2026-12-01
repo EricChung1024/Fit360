@@ -14,6 +14,8 @@ public class Fit360DbContext : DbContext
     public DbSet<ConsentEvent> ConsentEvents => Set<ConsentEvent>();
     public DbSet<CareMessageLog> CareMessageLogs => Set<CareMessageLog>();
     public DbSet<LineBinding> LineBindings => Set<LineBinding>();
+    public DbSet<Branch> Branches => Set<Branch>();
+    public DbSet<Staff> Staff => Set<Staff>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -26,5 +28,7 @@ public class Fit360DbContext : DbContext
         b.Entity<ConsentEvent>(e => { e.ToTable("consent_events"); e.HasKey(x => x.Id); e.HasIndex(x => x.MemberId); });
         b.Entity<CareMessageLog>(e => { e.ToTable("care_message_logs"); e.HasKey(x => x.Id); e.HasIndex(x => x.SendDate); });
         b.Entity<LineBinding>(e => { e.ToTable("line_bindings"); e.HasKey(x => x.MemberId); });
+        b.Entity<Branch>(e => { e.ToTable("branches"); e.HasKey(x => x.Name); });
+        b.Entity<Staff>(e => { e.ToTable("staff"); e.HasKey(x => x.StaffId); });
     }
 }
