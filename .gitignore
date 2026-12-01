@@ -1,4 +1,16 @@
+# 資料不進版控（含會員個資，雖為教學虛構資料）
 data/
 out/
 output/
 __pycache__/
+# .NET
+bin/
+obj/
+*.user
+.vs/
+# 金鑰
+.env
+appsettings.*.local.json
+web/node_modules/
+web/dist/
+*.tsbuildinfo

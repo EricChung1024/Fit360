@@ -1,0 +1,22 @@
+# Render Blueprint：在 Render 選 New → Blueprint，指向這個程式庫即可建立後端服務。
+# 標 sync: false 的變數要在 Render 後台手動填，不會寫進程式庫。
+services:
+  - type: web
+    name: fit360-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__Fit360
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Cors__Origins
+        sync: false
+      - key: Auth__DemoLogin
+        value: "true"
