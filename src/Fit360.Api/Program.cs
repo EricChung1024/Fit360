@@ -60,6 +60,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.MapGet("/healthz", () => Results.Ok("ok")); // Render 健康檢查，也可用來在展示前叫醒主機
+
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -55,10 +55,8 @@ dotnet test                                                  # 有 data/ 時會�
 
 訪談逐字稿與題目不是「資料」，而是規則的來源：規則寫在 `src/Fit360.Application`，程式註解標出逐字稿時間點。
 
-## 部署（建議）
+## 部署
 
-- 資料庫：Supabase（使用 Pooler 連線字串）
-- 後端：Render（用本目錄的 `Dockerfile`）或 Azure App Service
-- 前端：Vercel（React，尚未建立）
+資料庫 **Supabase**、後端 **Render（Docker）**、前端 **Vercel**。步驟見 [docs/deployment.md](docs/deployment.md)，Render 設定在 `render.yaml`。
 
 尚未接 LINE 推播與確認發送流程。

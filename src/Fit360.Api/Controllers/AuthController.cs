@@ -14,7 +14,7 @@ public sealed record DevTokenRequest(string StaffId);
 /// <summary>
 /// 開發／展示用：用人員編號（分館與人員.xlsx 的「人員」分頁）直接換 JWT。
 /// 權限依職務：行銷專員 → Marketing、行銷主管 → MarketingManager、店長 → StoreManager（帶所屬分館）。
-/// 正式環境（非 Development）不提供，之後改成真正的登入。
+/// 只在 Development 或設定 Auth__DemoLogin=true 時提供，之後改成真正的登入。
 /// </summary>
 [ApiController, Route("api/auth")]
 public class AuthController : ControllerBase
@@ -33,7 +33,8 @@ public class AuthController : ControllerBase
     [HttpPost("dev-token")]
     public async Task<IActionResult> DevToken(DevTokenRequest req, CancellationToken ct)
     {
-        if (!_env.IsDevelopment()) return NotFound();
+        // 展示環境可用 Auth__DemoLogin=true 打開；正式上線前要關掉並換成真正的登入
+        if (!_env.IsDevelopment() && !_cfg.GetValue<bool>("Auth:DemoLogin")) return NotFound();
         var staff = await _db.Staff.AsNoTracking().SingleOrDefaultAsync(s => s.StaffId == req.StaffId, ct);
         if (staff is null) return NotFound("找不到這個人員編號，請先匯入資料");
         var role = RoleForTitle(staff.Title);
