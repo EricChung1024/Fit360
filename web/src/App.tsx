@@ -16,7 +16,7 @@ const PAGES: { key: Page; label: string; roles: Role[] }[] = [
 ]
 
 function pageFromHash(): Page {
-  const h = window.location.hash.replace('#/', '') as Page
+  const h = window.location.hash.replace(/^#\/?/, '') as Page
   return PAGES.some(p => p.key === h) ? h : 'daily'
 }
 
@@ -45,7 +45,7 @@ export default function App() {
         </div>
         <nav className="nav" aria-label="主要頁面">
           {visible.map(p => (
-            <a key={p.key} href={`#/${p.key}`} className="nav-link" aria-current={current === p.key ? 'page' : undefined}>{p.label}</a>
+            <a key={p.key} href={`#${p.key}`} className="nav-link" aria-current={current === p.key ? 'page' : undefined}>{p.label}</a>
           ))}
         </nav>
         <div className="who">

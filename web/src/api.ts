@@ -15,6 +15,7 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, session: Session | null, init?: RequestInit): Promise<T> {
+  if (import.meta.env.VITE_DEMO === '1') return (await import('./demo')).demoApi<T>(path, session, init)
   let res: Response
   try {
     res = await fetch(BASE + path, {
