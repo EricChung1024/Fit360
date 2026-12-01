@@ -30,11 +30,22 @@ public class AuthController : ControllerBase
         _ => null,
     };
 
+    private bool DemoEnabled => _env.IsDevelopment() || _cfg.GetValue<bool>("Auth:DemoLogin");
+
+    /// <summary>展示用登入畫面的人員清單（只有職務與所屬，不含個資）。</summary>
+    [HttpGet("staff")]
+    public async Task<IActionResult> StaffList(CancellationToken ct)
+    {
+        if (!DemoEnabled) return NotFound();
+        return Ok(await _db.Staff.AsNoTracking().OrderBy(s => s.StaffId)
+            .Select(s => new { s.StaffId, s.Name, s.Title, s.Unit, s.Duty }).ToListAsync(ct));
+    }
+
     [HttpPost("dev-token")]
     public async Task<IActionResult> DevToken(DevTokenRequest req, CancellationToken ct)
     {
         // 展示環境可用 Auth__DemoLogin=true 打開；正式上線前要關掉並換成真正的登入
-        if (!_env.IsDevelopment() && !_cfg.GetValue<bool>("Auth:DemoLogin")) return NotFound();
+        if (!DemoEnabled) return NotFound();
         var staff = await _db.Staff.AsNoTracking().SingleOrDefaultAsync(s => s.StaffId == req.StaffId, ct);
         if (staff is null) return NotFound("找不到這個人員編號，請先匯入資料");
         var role = RoleForTitle(staff.Title);
@@ -44,6 +55,6 @@ public class AuthController : ControllerBase
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_cfg["Jwt:Key"]!));
         var token = new JwtSecurityToken(_cfg["Jwt:Issuer"] ?? "Fit360", _cfg["Jwt:Audience"] ?? "Fit360", claims,
             expires: DateTime.UtcNow.AddHours(8), signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
-        return Ok(new { token = new JwtSecurityTokenHandler().WriteToken(token), role, branch = role == Roles.StoreManager ? staff.Unit : null });
+        return Ok(new { token = new JwtSecurityTokenHandler().WriteToken(token), role, name = staff.Name, title = staff.Title, branch = role == Roles.StoreManager ? staff.Unit : null });
     }
 }

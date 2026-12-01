@@ -117,3 +117,11 @@ public class Staff
     public string Unit { get; set; } = "";
     public string Duty { get; set; } = "";
 }
+
+/// <summary>每次匯入留一筆，存匯入檢查報告（JSON）。</summary>
+public class ImportRun
+{
+    public long Id { get; set; }
+    public DateTime ImportedAtUtc { get; set; }
+    public string ReportJson { get; set; } = "";
+}

@@ -49,9 +49,14 @@ dotnet run --project src/Fit360.Api -- import <素材資料夾>
 
 注意：Render 免費方案**閒置 15 分鐘會睡著**，下一次請求要等幾十秒。展示前先開一次 `/healthz` 叫醒它。
 
-## 4. Vercel（前端，尚未建立）
+## 4. Vercel（前端）
 
-前端完成後：vercel.com → **Add New → Project** → 選 Fit360 → Root Directory 設成前端資料夾 → 環境變數 `VITE_API_BASE_URL=https://<服務名稱>.onrender.com`。
+vercel.com → **Add New → Project** → 選 Fit360 →
+- Root Directory：`web`
+- Framework：Vite（會自動偵測；Build `npm run build`、Output `dist`）
+- 環境變數 `VITE_API_BASE_URL=https://<服務名稱>.onrender.com`
+
+部署好之後，把 Vercel 網址填回 Render 的 `Cors__Origins`。網頁用 `#/` 網址切頁，不需要額外的轉址設定。
 
 ## 5. 每天自動算名單（之後做）
 

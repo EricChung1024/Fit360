@@ -16,6 +16,7 @@ public class Fit360DbContext : DbContext
     public DbSet<LineBinding> LineBindings => Set<LineBinding>();
     public DbSet<Branch> Branches => Set<Branch>();
     public DbSet<Staff> Staff => Set<Staff>();
+    public DbSet<ImportRun> ImportRuns => Set<ImportRun>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -30,5 +31,6 @@ public class Fit360DbContext : DbContext
         b.Entity<LineBinding>(e => { e.ToTable("line_bindings"); e.HasKey(x => x.MemberId); });
         b.Entity<Branch>(e => { e.ToTable("branches"); e.HasKey(x => x.Name); });
         b.Entity<Staff>(e => { e.ToTable("staff"); e.HasKey(x => x.StaffId); });
+        b.Entity<ImportRun>(e => { e.ToTable("import_runs"); e.HasKey(x => x.Id); e.Property(x => x.ReportJson).HasColumnType("jsonb"); });
     }
 }

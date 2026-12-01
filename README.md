@@ -10,6 +10,7 @@
 | `src/Fit360.Application` | 規則引擎 `CareEngine`、訊息範本 `MessageComposer`、成效 `EffectivenessService`、月報 `MonthlyReportService`、DTO |
 | `src/Fit360.Infrastructure` | EF Core + PostgreSQL、CSV 匯入 |
 | `src/Fit360.Api` | ASP.NET Core Web API、JWT 角色權限 |
+| `web` | 網頁（React + TypeScript + Vite）：今日名單與確認發送、關懷成效、月報、資料檢查；手機可用 |
 | `tests/Fit360.Tests` | 單元測試＋與 Python 參考版逐筆對照 |
 | `tools/python-reference` | 第一版 Python 程式，當作「標準答案」 |
 
@@ -50,6 +51,16 @@ dotnet run --project src/Fit360.Api -- import <素材資料夾>   # 建表＋匯
 dotnet run --project src/Fit360.Api                          # 啟動 API
 dotnet test                                                  # 有 data/ 時會跑對照測試
 ```
+
+網頁（另開一個終端機，API 要先啟動在 http://localhost:5080）：
+
+```
+cd web
+npm install
+npm run dev      # 開 http://localhost:5173，/api 會轉到後端
+```
+
+展示版登入：選一位人員即可（只在 Development 或 `Auth__DemoLogin=true` 時開放）。行銷專員可以改文案、確認發送；行銷主管看成效與全館月報；店長只看自己分館的名單與月報。
 
 匯入檢查報告會列出：每個檔讀了幾列、修正了哪些格式（民國年、手機 +886／少 0 等）、轉館會員、名冊到期日跟購買紀錄不符、櫃台備註含健康資訊或可疑指示、2/29 生日等。報告只列會員編號，不列姓名、手機與備註內容。
 

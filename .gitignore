@@ -11,3 +11,6 @@ obj/
 # 金鑰
 .env
 appsettings.*.local.json
+web/node_modules/
+web/dist/
+*.tsbuildinfo
