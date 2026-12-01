@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{F69FC0DB-3757-4764-849A-3DA876637989}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fit360.Api", "src\Fit360.Api\Fit360.Api.csproj", "{06484535-7925-4829-9BC7-591A412AC63E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fit360.Application", "src\Fit360.Application\Fit360.Application.csproj", "{F5831BB5-A960-46D6-A453-FD17DE6AAEEB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fit360.Domain", "src\Fit360.Domain\Fit360.Domain.csproj", "{BBE19D84-7206-4AA8-9E18-C2D1ADEFF5E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fit360.Infrastructure", "src\Fit360.Infrastructure\Fit360.Infrastructure.csproj", "{66B271A9-E479-4B6D-8EDD-B97E2324A2F3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F8C83291-31AE-42CF-9F56-D0E8639A4DCB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fit360.Tests", "tests\Fit360.Tests\Fit360.Tests.csproj", "{CAE3DE61-0F47-4AAB-B7A7-7BBE0E8E7610}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{06484535-7925-4829-9BC7-591A412AC63E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{06484535-7925-4829-9BC7-591A412AC63E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{06484535-7925-4829-9BC7-591A412AC63E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{06484535-7925-4829-9BC7-591A412AC63E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5831BB5-A960-46D6-A453-FD17DE6AAEEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5831BB5-A960-46D6-A453-FD17DE6AAEEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5831BB5-A960-46D6-A453-FD17DE6AAEEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5831BB5-A960-46D6-A453-FD17DE6AAEEB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBE19D84-7206-4AA8-9E18-C2D1ADEFF5E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBE19D84-7206-4AA8-9E18-C2D1ADEFF5E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBE19D84-7206-4AA8-9E18-C2D1ADEFF5E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBE19D84-7206-4AA8-9E18-C2D1ADEFF5E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66B271A9-E479-4B6D-8EDD-B97E2324A2F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66B271A9-E479-4B6D-8EDD-B97E2324A2F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66B271A9-E479-4B6D-8EDD-B97E2324A2F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66B271A9-E479-4B6D-8EDD-B97E2324A2F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CAE3DE61-0F47-4AAB-B7A7-7BBE0E8E7610}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CAE3DE61-0F47-4AAB-B7A7-7BBE0E8E7610}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CAE3DE61-0F47-4AAB-B7A7-7BBE0E8E7610}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CAE3DE61-0F47-4AAB-B7A7-7BBE0E8E7610}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{06484535-7925-4829-9BC7-591A412AC63E} = {F69FC0DB-3757-4764-849A-3DA876637989}
+		{F5831BB5-A960-46D6-A453-FD17DE6AAEEB} = {F69FC0DB-3757-4764-849A-3DA876637989}
+		{BBE19D84-7206-4AA8-9E18-C2D1ADEFF5E7} = {F69FC0DB-3757-4764-849A-3DA876637989}
+		{66B271A9-E479-4B6D-8EDD-B97E2324A2F3} = {F69FC0DB-3757-4764-849A-3DA876637989}
+		{CAE3DE61-0F47-4AAB-B7A7-7BBE0E8E7610} = {F8C83291-31AE-42CF-9F56-D0E8639A4DCB}
+	EndGlobalSection
+EndGlobal

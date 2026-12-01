@@ -1,18 +1,58 @@
 # Fit360 — 健身房會員關懷系統
 
-超派健身聚樂館（教學用虛構案例）的會員關懷自動化：依訪談逐字稿的固定規則，每天算出關懷名單、產生訊息草稿、追蹤成效、產出月報。
+超派健身聚樂館（教學用虛構案例）的會員關懷自動化：依訪談逐字稿的固定規則，每天算出關懷名單、產生訊息草稿、追蹤成效、產出月報。名單不用 AI 判斷，同一份資料、同一天重算結果一定一樣。
 
-## 目前進度（第一版）
-- `src/engine.py`：六種關懷規則、排除規則、不發原因（規則出處見成果文件）
-- `src/run.py`：算出「今天」名單、10 月成效、10 月每日回放
-- `src/report.py`：輸出名單、成效明細、全館與分館月報（xlsx）
+## 架構
 
-## 執行
-把雲端「參考資料」各表匯出 CSV，放到 `data/`，檔名：members / purchases / checkins / pt / consent / sends / line.csv
+| 專案 | 內容 |
+| --- | --- |
+| `src/Fit360.Domain` | 資料實體、關懷類型與不發原因、資料清理（生日／手機格式） |
+| `src/Fit360.Application` | 規則引擎 `CareEngine`、訊息範本 `MessageComposer`、成效 `EffectivenessService`、月報 `MonthlyReportService`、DTO |
+| `src/Fit360.Infrastructure` | EF Core + PostgreSQL、CSV 匯入 |
+| `src/Fit360.Api` | ASP.NET Core Web API、JWT 角色權限 |
+| `tests/Fit360.Tests` | 單元測試＋與 Python 參考版逐筆對照 |
+| `tools/python-reference` | 第一版 Python 程式，當作「標準答案」 |
+
+## 角色權限
+
+| 角色 | 可以做 |
+| --- | --- |
+| `Marketing`（行銷專員） | 看名單、成效、月報，匯入資料 |
+| `MarketingManager`（行銷主管） | 看名單、成效、月報 |
+| `StoreManager`（店長） | 只看自己分館的名單與月報（token 帶 `branch`） |
+
+## API
+
+| 方法 | 路徑 | 說明 |
+| --- | --- | --- |
+| GET | `/api/care/daily?date=2026-11-02` | 當天關懷名單（含不發原因、訊息草稿） |
+| GET | `/api/care/effectiveness?year=2026&month=10&asOf=2026-11-02` | 逐筆成效 |
+| GET | `/api/reports/monthly?year=2026&month=10&asOf=2026-11-02[&branch=信義館]` | 月報（無姓名手機） |
+| POST | `/api/admin/import` | 從 `Import__Directory` 匯入 CSV |
+| POST | `/api/auth/dev-token` | 僅 Development：發測試用 JWT |
+
+## 指標公式
+
+- 成效率 = 有效 ÷（有效 ＋ 無效）；觀察中不計
+- 有效：生日／新會員／沉睡／到店減半 = 發送隔天起 14 天內有到店；會籍到期 = 到期日前續約；私教剩2堂 = 14 天內加購私教
+- 判定日在「計算基準日前一天」之後 → 觀察中
+
+## 本機執行
+
+1. 安裝 .NET 8 SDK、PostgreSQL（或用 Supabase）
+2. 把雲端「參考資料」各表匯出 CSV 放到 `data/`：`members / purchases / checkins / pt / consent / sends / line.csv`
+3. 設定環境變數（見 `.env.example`），然後：
 
 ```
-python3 src/run.py data src out
-python3 src/report.py out output
+dotnet tool restore
+dotnet run --project src/Fit360.Api     # 啟動時自動套用資料庫 migration
+dotnet test                             # 有 data/ 與 data/expected/ 時會跑對照測試
 ```
 
-尚未接 LINE 推播。
+## 部署（建議）
+
+- 資料庫：Supabase（使用 Pooler 連線字串）
+- 後端：Render（用本目錄的 `Dockerfile`）或 Azure App Service
+- 前端：Vercel（React，尚未建立）
+
+尚未接 LINE 推播與確認發送流程。
