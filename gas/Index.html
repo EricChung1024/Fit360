@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root { --ink:#1d2330; --mute:#6b7280; --line:#e5e7eb; --ok:#127a3e; --warn:#a15c00; --bad:#b42318; --acc:#06c755; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: var(--ink); margin: 0; background: #f7f7f8; }
+  header { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 16px; position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 17px; margin: 0 0 8px; }
+  nav button { border: 0; background: none; padding: 6px 10px; font-size: 14px; color: var(--mute); border-radius: 6px; }
+  nav button.on { background: var(--ink); color: #fff; }
+  main { padding: 16px; max-width: 900px; margin: auto; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eef2ff; }
+  .tag.unbound { background: #fff4e5; color: var(--warn); }
+  .tag.tpl { background: #fdecea; color: var(--bad); }
+  .muted { color: var(--mute); font-size: 13px; }
+  textarea { width: 100%; min-height: 84px; font: inherit; font-size: 15px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+  input[type=text], input[type=date] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  select { font: inherit; padding: 6px; border-radius: 6px; }
+  button.main { background: var(--acc); color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; font-size: 15px; }
+  button.sub { background: #fff; border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; }
+  .err { color: var(--bad); font-size: 13px; }
+  .okc { color: var(--ok); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: top; }
+  .hide { display: none; }
+  label.file { display: block; margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fit360 會員關懷 <span class="muted" id="who"></span></h1>
+  <nav>
+    <button data-tab="confirm" class="on">✋ 今日確認</button>
+    <button data-tab="manual">人工發送</button>
+    <button data-tab="upload">上傳資料</button>
+    <button data-tab="todo">待處理</button>
+    <button data-tab="pre">上線前重算</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-confirm">
+    <div class="row" style="margin-bottom:10px">
+      判斷日 <input type="date" id="day"> <button class="sub" onclick="load()">讀取</button>
+      <span class="muted" id="sum"></span>
+    </div>
+    <div id="logs"></div>
+    <div id="list"></div>
+    <div class="row" id="actbar" style="margin:12px 0">
+      <button class="main" onclick="submitAll()">送出：確認的發送、移除的回填</button>
+      <span class="muted">沒選動作的會留在「待確認」；當天沒人確認，隔天會記「未確認」、不補發。</span>
+    </div>
+    <details class="card"><summary>不發名單與原因（<span id="nsn">0</span>）</summary><div id="ns"></div></details>
+  </section>
+
+  <section id="tab-manual" class="hide">
+    <p class="muted">沒綁定 LINE 的會員：複製文案、自己用 LINE 傳出去後勾選「人工發送」。只能改最新一份名單，隔天新名單產生後就截止。</p>
+    <div id="mlist"></div>
+    <button class="main" onclick="submitManual()">勾選的標成「人工發送」</button>
+  </section>
+
+  <section id="tab-upload" class="hide">
+    <div class="card">
+      <b>每天上傳 5 份</b>（從會員系統匯出的 CSV，UTF-8）
+      <label class="file">會員名冊 <input type="file" accept=".csv" data-k="members"></label>
+      <label class="file">到店紀錄 <input type="file" accept=".csv" data-k="checkins"></label>
+      <label class="file">會籍購買紀錄 <input type="file" accept=".csv" data-k="purchases"></label>
+      <label class="file">私教上課紀錄 <input type="file" accept=".csv" data-k="pt"></label>
+      <label class="file">同意與退訂紀錄 <input type="file" accept=".csv" data-k="consent"></label>
+      <b>有變動才上傳</b>
+      <label class="file">分館與人員（人員表，要多一欄 Email） <input type="file" accept=".csv" data-k="staff"></label>
+      <label class="file">LINE綁定對照表 <input type="file" accept=".csv" data-k="line"></label>
+      <label class="file">上線前發送紀錄（只有 10 月重算要用） <input type="file" accept=".csv" data-k="legacySends"></label>
+      <div class="row"><button class="main" onclick="upload()">上傳並產生今天名單</button>
+        <label><input type="checkbox" id="force"> 今天名單還沒人動過時，重新產生</label></div>
+      <div id="upmsg"></div>
+    </div>
+  </section>
+
+  <section id="tab-todo" class="hide">
+    <div class="card"><b>封鎖／解除封鎖／LINE 退訂：請到會員系統登錄</b><div id="block"></div>
+      <p class="muted">登錄完請在試算表「封鎖名單_待登錄」的「已登錄」欄打勾。</p></div>
+    <div class="card"><b>資料異常（隔離清單）</b><div id="quar"></div></div>
+  </section>
+
+  <section id="tab-pre" class="hide">
+    <div class="card">
+      <p>上線前月份沒有快照和確認紀錄：依規則重算每天「應該發給誰」，再和實際發送紀錄比對出錯發與漏發，接著產生月報。</p>
+      月份 <input type="text" id="pmonth" value="2026-10" size="8">
+      <button class="main" onclick="pre()">重算並產生月報</button>
+      <div id="premsg"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+var D = null, pend = {};
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function fail(e) { alert(e && e.message ? e.message : e); }
+document.querySelectorAll('nav button').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('nav button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('main > section').forEach(function (s) { s.classList.toggle('hide', s.id !== 'tab-' + b.dataset.tab); });
+  };
+});
+
+function load() {
+  $('list').innerHTML = '讀取中…';
+  google.script.run.withSuccessHandler(render).withFailureHandler(fail).apiDashboard($('day').value);
+}
+
+function render(d) {
+  D = d; pend = {};
+  $('who').textContent = d.who ? '｜' + d.who : '';
+  $('day').value = d.T;
+  var can = d.sendable, unb = can.filter(function (r) { return !r.綁定; }).length;
+  $('sum').textContent = '今天可發 ' + can.length + ' 人，其中 ' + unb + ' 人未綁定';
+  $('logs').innerHTML = d.logs.map(function (l) {
+    return '<div class="card ' + (l.結果 === '停止' ? 'err' : 'muted') + '">' + esc(l.時間 + '｜' + l.類型 + '：' + l.結果 + '｜' + l.說明) + '</div>';
+  }).join('');
+  $('list').innerHTML = can.length ? can.map(function (r, i) {
+    var p = r.發送狀態 === '待確認';
+    return '<div class="card"><div class="row"><b>' + esc(r.姓名) + '</b><span class="muted">' + esc(r.會員編號 + '｜' + r.分館) + '</span>' +
+      '<span class="tag">' + esc(r.觸發) + '</span>' + (r.綁定 ? '' : '<span class="tag unbound">未綁定</span>') +
+      (r.文案來源 === '已改用範本' ? '<span class="tag tpl">已改用範本</span>' : '') + '</div>' +
+      '<div class="muted">' + esc(r.觸發依據) + '</div>' +
+      (p ? '<textarea id="t' + i + '" oninput="cnt(' + i + ')">' + esc(r.文案) + '</textarea><div class="row"><span class="muted" id="c' + i + '"></span>' +
+        '<select id="a' + i + '" onchange="act(' + i + ')"><option value="">（還沒決定）</option><option value="confirm">確認</option><option value="remove">移除</option></select>' +
+        '<input type="text" id="r' + i + '" class="hide" placeholder="移除原因（必填）"><span id="m' + i + '"></span></div>'
+        : '<div>' + esc(r.文案) + '</div><div class="okc">' + esc(r.發送狀態 + (r.發送備註 ? '：' + r.發送備註 : '') + (r.確認者 ? '｜' + r.確認者 : '')) + '</div>') +
+      '<div class="muted">文案檢查：' + esc(r.文案檢查) + '</div></div>';
+  }).join('') : '<div class="card muted">這一天沒有可發名單。先到「上傳資料」上傳並產生。</div>';
+  can.forEach(function (r, i) { if ($('t' + i)) cnt(i); });
+  $('nsn').textContent = d.notSent.length;
+  $('ns').innerHTML = '<table><tr><th>會員</th><th>分館</th><th>觸發</th><th>不發原因</th></tr>' + d.notSent.map(function (r) {
+    return '<tr><td>' + esc(r.姓名 + ' ' + r.會員編號) + '</td><td>' + esc(r.分館) + '</td><td>' + esc(r.觸發 + '｜' + r.觸發依據) + '</td><td>' + esc(r.不發原因) + '</td></tr>';
+  }).join('') + '</table>';
+  var latestUnb = can.filter(function (r) { return r.發送狀態 === '未綁定' && d.T === d.latest; });
+  $('mlist').innerHTML = latestUnb.length ? latestUnb.map(function (r, i) {
+    return '<div class="card"><label><input type="checkbox" class="mk" value="' + esc(r.key) + '"> <b>' + esc(r.姓名) + '</b> <span class="muted">' + esc(r.會員編號 + '｜' + r.分館 + '｜' + r.觸發) + '</span></label>' +
+      '<div id="mt' + i + '">' + esc(r.文案) + '</div><button class="sub" onclick="copy(\'mt' + i + '\')">複製文案</button></div>';
+  }).join('') : '<div class="card muted">目前沒有待人工發送的會員（要先在「今日確認」確認，未綁定的才會出現在這裡）。</div>';
+  $('block').innerHTML = d.blockTodo.length ? '<table>' + d.blockTodo.map(function (b) {
+    return '<tr><td>' + esc(b.日期) + '</td><td>' + esc(b.姓名 + ' ' + b.會員編號) + '</td><td>' + esc(b.事件) + '</td><td>登錄「' + esc(b.請到會員系統登錄) + '」</td></tr>';
+  }).join('') + '</table>' : '<p class="muted">沒有待登錄的。</p>';
+  $('quar').innerHTML = d.quarantine.length ? '<table>' + d.quarantine.map(function (q) {
+    return '<tr><td>' + esc(q.會員編號 + ' ' + q.姓名) + '</td><td>' + esc(q.問題) + '</td></tr>';
+  }).join('') + '</table>' : '<p class="muted">這一天沒有資料異常的會員。</p>';
+}
+
+function cnt(i) { var t = $('t' + i).value; $('c' + i).textContent = t.length + ' / 150 字' + (t !== D.sendable[i].文案 ? '（已修改）' : ''); }
+function act(i) { $('r' + i).classList.toggle('hide', $('a' + i).value !== 'remove'); }
+function copy(id) { navigator.clipboard.writeText($(id).textContent).then(function () { alert('已複製'); }); }
+
+function submitAll() {
+  var acts = [];
+  D.sendable.forEach(function (r, i) {
+    var a = $('a' + i); if (!a || !a.value) return;
+    var t = $('t' + i).value;
+    if (a.value === 'remove') acts.push({ key: r.key, action: 'remove', reason: $('r' + i).value });
+    else acts.push({ key: r.key, action: t !== r.文案 ? 'edit' : 'confirm', text: t });
+  });
+  if (!acts.length) return alert('還沒有選任何動作');
+  var nSend = acts.filter(function (a) { return a.action !== 'remove'; }).length;
+  if (!confirm('確認 ' + nSend + ' 則、移除 ' + (acts.length - nSend) + ' 則？確認的會馬上用 LINE 發出。')) return;
+  google.script.run.withSuccessHandler(function (res) {
+    var bad = res.filter(function (x) { return !x.ok; });
+    alert('完成 ' + (res.length - bad.length) + ' 則' + (bad.length ? '\n\n沒成功：\n' + bad.map(function (b) { return b.key + '：' + b.msg; }).join('\n') : ''));
+    load();
+  }).withFailureHandler(fail).apiSubmit(acts);
+}
+
+function submitManual() {
+  var keys = Array.prototype.map.call(document.querySelectorAll('.mk:checked'), function (x) { return x.value; });
+  if (!keys.length) return alert('還沒勾選');
+  google.script.run.withSuccessHandler(function (n) { alert('已標成人工發送 ' + n + ' 則'); load(); }).withFailureHandler(fail).apiManual(keys);
+}
+
+function upload() {
+  var inputs = document.querySelectorAll('input[type=file]'), files = {}, n = 0, left = 0;
+  inputs.forEach(function (f) { if (f.files[0]) left++; });
+  $('upmsg').textContent = '上傳中…';
+  var go = function () {
+    google.script.run.withSuccessHandler(function (r) {
+      if (!r.ok) { $('upmsg').innerHTML = '<div class="err">' + esc(r.errors.join('；')) + '</div>'; return; }
+      $('upmsg').innerHTML = '<div class="okc">已上傳：' + esc((r.files || []).join('、') || '（沒有新檔，沿用最近一版）') + '<br>產生名單中…（AI 寫文案要一兩分鐘）</div>';
+      google.script.run.withSuccessHandler(function (x) {
+        $('upmsg').innerHTML += '<div class="' + (x.ok ? 'okc' : 'err') + '">' + esc(x.message || (x.errors || []).join('；')) + '</div>';
+        load();
+      }).withFailureHandler(fail).apiRun($('day').value, $('force').checked);
+    }).withFailureHandler(fail).apiUpload(files);
+  };
+  if (!left) return go();
+  inputs.forEach(function (f) {
+    if (!f.files[0]) return;
+    var rd = new FileReader();
+    rd.onload = function () { files[f.dataset.k] = rd.result; if (++n === left) go(); };
+    rd.readAsText(f.files[0], 'utf-8');
+  });
+}
+
+function pre() {
+  $('premsg').textContent = '重算中…（約一兩分鐘）';
+  google.script.run.withSuccessHandler(function (url) { $('premsg').innerHTML = '<div class="okc">完成：<a href="' + esc(url) + '" target="_blank">全館月報</a></div>'; })
+    .withFailureHandler(fail).apiPreLaunch($('pmonth').value);
+}
+
+load();
+</script>
+</body>
+</html>

@@ -2,3 +2,6 @@ data/
 out/
 output/
 __pycache__/
+node_modules/
+.clasp.json
+.clasprc.json

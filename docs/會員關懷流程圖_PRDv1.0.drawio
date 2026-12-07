@@ -1,0 +1,906 @@
+<mxfile host="app.diagrams.net" pages="3">
+  <diagram id="p1" name="每日關懷流程">
+    <mxGraphModel dx="6645" dy="608" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="5640" pageHeight="1860" math="0" shadow="0">
+      <root>
+        <mxCell id="p1_0" />
+        <mxCell id="p1_1" parent="p1_0" />
+        <mxCell id="p1_title" parent="p1_1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#222222;" value="&lt;b&gt;頁 1｜每日關懷流程（PRD v1.0 第 15 章步驟 1～12，旁支步驟 15、16）&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="2000" x="20" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_desc" parent="p1_1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#444444;" value="每天專員上傳資料後，系統依規則算出名單、AI 只寫文案，專員在確認點②看過按確認才發 LINE；沒綁定的由專員人工傳送。&lt;br&gt;FLOW-01【待訪談】目前假設：每天產生名單，週末也要有人確認。　※ 圖上只寫職務，人名只在泳道標題（PERM-01、PERM-03）。" vertex="1">
+          <mxGeometry height="70" width="2400" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg" parent="p1_1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;fontSize=11;fillColor=#FFFFFF;strokeColor=#999999;" value="&lt;b&gt;圖例&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="576" x="5040" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg0" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;fontSize=10;" value="✋ 人工確認點（要等人）" vertex="1">
+          <mxGeometry height="24" width="176" x="5050" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg1" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;" value="人工操作（不卡流程）" vertex="1">
+          <mxGeometry height="24" width="176" x="5238" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg2" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" value="系統自動（規則程式）" vertex="1">
+          <mxGeometry height="24" width="176" x="5426" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg3" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" value="AI（Gemini）只寫文字" vertex="1">
+          <mxGeometry height="24" width="176" x="5050" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg4" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;" value="LINE／外部" vertex="1">
+          <mxGeometry height="24" width="176" x="5238" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg5" parent="p1_1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=5;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;fontSize=10;" value="資料表" vertex="1">
+          <mxGeometry height="24" width="176" x="5426" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg6" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;fontSize=10;" value="規則未定案【待訪談／假設】" vertex="1">
+          <mxGeometry height="24" width="176" x="5050" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg7" parent="p1_1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;fontSize=10;" value="註記" vertex="1">
+          <mxGeometry height="24" width="176" x="5238" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lg8" parent="p1_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;" value="接收／檢視（非人工操作）" vertex="1">
+          <mxGeometry height="24" width="176" x="5426" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lgline" parent="p1_1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#444444;" value="實線箭頭＝流程｜點線箭頭＝讀寫資料表｜虛線箭頭＝未定案的分支｜方塊第二行＝步驟編號｜規則編號" vertex="1">
+          <mxGeometry height="20" width="556" x="5050" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_ext2" parent="p1_1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#EEEEEE;strokeColor=#BBBBBB;fontColor=#777777;" value="第二階段功能（PRD 第 20 章 EXT-01～07）不在本圖" vertex="1">
+          <mxGeometry height="30" width="416" x="5200" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_btitle" parent="p1_1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#333333;" value="&amp;nbsp;&amp;nbsp; " vertex="1">
+          <mxGeometry height="34" width="1600" x="60" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_mk" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; " vertex="1">
+          <mxGeometry height="130" width="5620" x="-10" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_N1" parent="p1_lane_mk" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFF2CC;strokeColor=#D6B656;" value="每天匯出並上傳 5 份資料檔（分館與人員、LINE 綁定對照表有變動才上傳）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 1｜DATA-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="80" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_CP1" parent="p1_lane_mk" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;" value="✋確認點①｜資料異常，交專員處理&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2、3、4｜DATA-07、CON-03、FLOW-07&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#B85450&quot;&gt;處理後怎麼接回流程，PRD 未寫（待確認 1）&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1330" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_CP2" parent="p1_lane_mk" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;" value="✋確認點②｜每日發送前，看完整名單和每一則文案：確認、修改或移除&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 8｜FLOW-02～FLOW-04；任一位專員可確認（FLOW-03）&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3580" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_M12" parent="p1_lane_mk" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFF2CC;strokeColor=#D6B656;" value="手動傳給未綁定會員後，勾選「人工發送」（當天、隔天新名單前截止）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 12｜SEND-05、SEND-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4580" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_sy" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp; " vertex="1">
+          <mxGeometry height="420" width="5620" x="-10" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S2a" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;" value="存成當天的原始快照；沒重新上傳的檔案沿用最近一版【假設】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-11、DATA-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="80" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D2a" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="欄位名稱&lt;br&gt;對得上？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A1" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="停止並通知專員，不硬算&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="330" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D2b" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="檔案最後日期&lt;br&gt;比昨天還舊？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A2" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="畫面顯示警告，流程繼續（不是確認點）。例：11/2 購買、發送紀錄只到 10/31&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-07、FLOW-07、AC-10&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D2c" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="之前有漏上傳&lt;br&gt;的日期？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-14&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A3" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="補產生漏掉日期的判斷表；當天可發的記「當天未上傳資料」，不補發&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 2｜DATA-14&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S3" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="清理資料：生日、手機統一格式，用會員編號串接&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 3｜DATA-01～05、DATA-10&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1080" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D3" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="這位會員的&lt;br&gt;資料看得懂？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 3｜DATA-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A5" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="標成「資料異常」、列入隔離清單；這位會員不發，沒發原因記「資料異常」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 3｜DATA-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1330" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S4" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="產生判斷段：會籍有效、同意狀態（含 LINE 封鎖）、七天內是否已發&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 4｜ELG、CON、CON-04、CON-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1580" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D4" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;dashed=1;dashPattern=8 4;" value="同一天有多筆&lt;br&gt;同意或退訂？&lt;br&gt;【待訪談】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 4｜CON-03&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A7" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;" value="暫停發送這位會員，交專員確認【待訪談】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 4｜CON-03&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S5" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="標出今天符合的觸發：生日、會籍到期、新會員、私教剩2堂、沉睡、到店減半&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 5｜TRG&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="2080" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S6" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="選定觸發，標出可發／沒發原因（資料異常→會籍失效→已退訂→未同意→七天內已發）；判斷段之後不改&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 6｜PRI、DATA-07、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="2330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S7a" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="取出符合至少一種關懷的會員，列成每日名單（今天可發 N 人，其中 M 人未綁定）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 7a｜16.1、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="2580" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S7c" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="自動檢查文案：優惠和 4.1 一致、沒有健康字詞、150 字內、開頭稱謂和結尾退訂句&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 7c｜MSG-11&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3080" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D7c" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="文案檢查&lt;br&gt;通過？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 7c｜MSG-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_TPL" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="改用固定範本，確認畫面標示「已改用範本」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 7c｜MSG-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3580" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D8" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="專員的動作？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 8｜FLOW-02、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D8b" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="修改後的文案&lt;br&gt;再檢查通過？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 8｜MSG-10&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_RM" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="填寫移除原因，回填「人工移除」，不算發過&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 8｜PRI-05、CON-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="3580" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_NC" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="回填「未確認」，不補發&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 8｜FLOW-04&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="4080" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S9" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="發送前用已讀入的最新資料重新檢查資格；不符合的不發，依 PRI-02 記原因，回填判斷表&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 9｜FLOW-05、PRI-02&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4080" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D10" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="有綁定&lt;br&gt;LINE？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜SEND-01&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_UB" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="狀態記「未綁定」；確認畫面提供「複製文案」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜SEND-01、SEND-05&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4580" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D10b" parent="p1_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="推播成功？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜FLOW-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4830" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_FAIL" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="狀態記「發送失敗（原因）」；不自動重發，不算發過&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜FLOW-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4580" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_SENT" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="狀態記「已發送」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜SEND-03&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="5090" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_S11" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="寫入發送紀錄，同時回填判斷表的發送狀態；不一致以發送紀錄為準&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 11｜SEND-02、DATA-12、DATA-13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="5080" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_NEXT" parent="p1_lane_sy" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" value="接頁 2「成效與月報」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13～14｜EFF、RPT&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="5340" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A19" parent="p1_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="發送紀錄與判斷表的狀態從「未綁定」改成「人工發送」；沒勾選的維持「未綁定」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 12｜SEND-05、SEND-06、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="4830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_SNAP" parent="p1_lane_sy" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;dashPattern=8 4;" value="原始快照&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;DATA-11【假設】只存不改&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="100" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_JT" parent="p1_lane_sy" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" value="每日判斷表&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;判斷段｜回填段（DATA-12）&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="2350" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_CFG" parent="p1_lane_sy" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" value="設定表&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;優惠、範本、假日表（PERM-05）&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="3100" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_SR" parent="p1_lane_sy" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" value="發送紀錄&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;DATA-13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="5350" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_ai" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; " vertex="1">
+          <mxGeometry height="140" width="5620" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_A7b" parent="p1_lane_ai" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#E1D5E7;strokeColor=#9673A6;" value="只替「可發」的會員寫建議文案；只拿到姓氏稱謂、分館、偏好課程、觸發代碼、優惠&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 7b｜MSG-06、MSG-11&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="2830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_AINOTE" parent="p1_lane_ai" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" value="AI 不判斷名單、不計算任何數字；名單和數字全由程式計算&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;PRD 0.2、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="360" x="500" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_ln" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value=" " vertex="1">
+          <mxGeometry height="120" width="5620" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_LP" parent="p1_lane_ln" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;" value="LINE 推播&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜SEND-01&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="4340" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_mb" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="會員" vertex="1">
+          <mxGeometry height="120" width="5620" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_MEM" parent="p1_lane_mb" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;" value="會員收到訊息&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 10｜SEND-01&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="5090" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_bmk" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="行銷專員&lt;br&gt;（S01、S02、林小姐）" vertex="1">
+          <mxGeometry height="120" width="5620" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_BOP" parent="p1_lane_bmk" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFF2CC;strokeColor=#D6B656;" value="到會員系統登錄退訂或同意&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 16｜CON-09&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="1330" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_bsy" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="系統&lt;br&gt;（規則程式）" vertex="1">
+          <mxGeometry height="240" width="5620" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_D15" parent="p1_lane_bsy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="封鎖還是&lt;br&gt;解除封鎖？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 15｜CON-07、CON-08&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_BU" parent="p1_lane_bsy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="記一筆退訂，來源寫「LINE 封鎖」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 15｜CON-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_BD" parent="p1_lane_bsy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="恢復成封鎖前的同意狀態，來源寫「LINE 解除封鎖」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 15｜CON-08&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_B16" parent="p1_lane_bsy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="列出新增的封鎖／解除封鎖名單&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 16｜CON-09&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="1080" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_BN" parent="p1_lane_bsy" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" value="隔天的判斷表會讀到這筆紀錄（步驟 4）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;CON-01、CON-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="300" x="1320" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_bln" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="LINE 官方帳號" vertex="1">
+          <mxGeometry height="120" width="5620" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_BL" parent="p1_lane_bln" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;" value="LINE 傳通知（webhook）給系統&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 15｜CON-07、TECH-02&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="330" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lane_bmb" parent="p1_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="會員" vertex="1">
+          <mxGeometry height="120" width="5620" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_BM" parent="p1_lane_bmb" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;" value="會員封鎖或解除封鎖 LINE 官方帳號&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 15｜CON-07、CON-08&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="80" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e01" edge="1" parent="p1_1" source="p1_N1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_S2a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e02" edge="1" parent="p1_1" source="p1_S2a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_SNAP" value="存">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e03" edge="1" parent="p1_1" source="p1_S2a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D2a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e04" edge="1" parent="p1_1" source="p1_D2a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_A1" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e05" edge="1" parent="p1_1" source="p1_D2a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D2b" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e06" edge="1" parent="p1_1" source="p1_A1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_CP1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="310" />
+              <mxPoint x="430" y="240" />
+              <mxPoint x="1330" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e07" edge="1" parent="p1_1" source="p1_D2b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_A2" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e08" edge="1" parent="p1_1" source="p1_D2b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D2c" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e09" edge="1" parent="p1_1" source="p1_A2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D2c" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="350" />
+              <mxPoint x="805" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e10" edge="1" parent="p1_1" source="p1_D2c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_A3" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e11" edge="1" parent="p1_1" source="p1_D2c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S3" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e12" edge="1" parent="p1_1" source="p1_A3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_S3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e13" edge="1" parent="p1_1" source="p1_S3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e14" edge="1" parent="p1_1" source="p1_D3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_A5" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e15" edge="1" parent="p1_1" source="p1_A5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_CP1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e16" edge="1" parent="p1_1" source="p1_D3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S4" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e17" edge="1" parent="p1_1" source="p1_S4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e18" edge="1" parent="p1_1" source="p1_D4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_A7" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e19" edge="1" parent="p1_1" source="p1_A7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p1_CP1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1930" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e20" edge="1" parent="p1_1" source="p1_D4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S5" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e21" edge="1" parent="p1_1" source="p1_S5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e22" edge="1" parent="p1_1" source="p1_S6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_JT" value="寫入判斷段">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e23" edge="1" parent="p1_1" source="p1_S6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S7a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e24" edge="1" parent="p1_1" source="p1_JT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_S7a" value="讀">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <Array as="points">
+              <mxPoint x="2680" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e25" edge="1" parent="p1_1" source="p1_S7a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_A7b" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2930" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e26" edge="1" parent="p1_1" source="p1_A7b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S7c" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3055" y="770" />
+              <mxPoint x="3055" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e27" edge="1" parent="p1_1" source="p1_CFG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_S7c" value="優惠、範本">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e28" edge="1" parent="p1_1" source="p1_CFG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_S5" value="假日表">
+          <mxGeometry relative="1" x="-0.49" as="geometry">
+            <Array as="points">
+              <mxPoint x="3132" y="545" />
+              <mxPoint x="2180" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e29" edge="1" parent="p1_1" source="p1_S7c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D7c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e30" edge="1" parent="p1_1" source="p1_D7c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_CP2" value="是">
+          <mxGeometry relative="1" x="-0.81" as="geometry">
+            <Array as="points">
+              <mxPoint x="3430" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e31" edge="1" parent="p1_1" source="p1_D7c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_A7b" value="否（未滿 2 次）：AI 重新產生">
+          <mxGeometry relative="1" x="-0.61" as="geometry">
+            <Array as="points">
+              <mxPoint x="3430" y="830" />
+              <mxPoint x="2930" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e32" edge="1" parent="p1_1" source="p1_D7c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_TPL" value="否（重新產生 2 次仍不通過）">
+          <mxGeometry relative="1" x="-0.38" as="geometry">
+            <Array as="points">
+              <mxPoint x="3680" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e33" edge="1" parent="p1_1" source="p1_TPL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_CP2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e34" edge="1" parent="p1_1" source="p1_CP2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3805" y="241" />
+              <mxPoint x="3805" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e35" edge="1" parent="p1_1" source="p1_D8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S9" value="確認">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e36" edge="1" parent="p1_1" source="p1_D8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_D8b" value="修改">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e37" edge="1" parent="p1_1" source="p1_D8b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_S9" value="是">
+          <mxGeometry relative="1" x="-0.72" as="geometry">
+            <Array as="points">
+              <mxPoint x="4180" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e38" edge="1" parent="p1_1" source="p1_D8b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" target="p1_CP2" value="否：擋下，退回專員">
+          <mxGeometry relative="1" x="-0.6" as="geometry">
+            <Array as="points">
+              <mxPoint x="3930" y="209" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e39" edge="1" parent="p1_1" source="p1_D8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_RM" value="移除">
+          <mxGeometry relative="1" x="-0.35" as="geometry">
+            <Array as="points">
+              <mxPoint x="3930" y="550" />
+              <mxPoint x="3680" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e40" edge="1" parent="p1_1" source="p1_D8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_NC" value="當天沒人確認">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
+            <Array as="points">
+              <mxPoint x="3930" y="550" />
+              <mxPoint x="4180" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e41" edge="1" parent="p1_1" source="p1_S9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e42" edge="1" parent="p1_1" source="p1_D10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_LP" value="是">
+          <mxGeometry relative="1" x="-0.77" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e43" edge="1" parent="p1_1" source="p1_D10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_UB" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e44" edge="1" parent="p1_1" source="p1_LP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_D10b" value="LINE 回傳結果">
+          <mxGeometry relative="1" x="-0.39" as="geometry">
+            <Array as="points">
+              <mxPoint x="4930" y="910" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e45" edge="1" parent="p1_1" source="p1_D10b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_SENT" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e46" edge="1" parent="p1_1" source="p1_D10b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p1_FAIL" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e47" edge="1" parent="p1_1" source="p1_SENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_MEM" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e48" edge="1" parent="p1_1" source="p1_SENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_S11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e49" edge="1" parent="p1_1" source="p1_FAIL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="p1_S11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="4680" y="552" />
+              <mxPoint x="5130" y="552" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e50" edge="1" parent="p1_1" source="p1_UB" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_S11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e51" edge="1" parent="p1_1" source="p1_UB" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_M12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e52" edge="1" parent="p1_1" source="p1_M12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_A19" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="4930" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e53" edge="1" parent="p1_1" source="p1_S11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_NEXT" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e54" edge="1" parent="p1_1" source="p1_S11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_SR" value="寫入">
+          <mxGeometry relative="1" x="-0.08" as="geometry">
+            <Array as="points">
+              <mxPoint x="5230" y="540" />
+              <mxPoint x="5430" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e55" edge="1" parent="p1_1" source="p1_SR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_S4" value="隔天讀：七天限制（CON-04）">
+          <mxGeometry relative="1" x="-0.54" as="geometry">
+            <Array as="points">
+              <mxPoint x="5430" y="685" />
+              <mxPoint x="1680" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e56" edge="1" parent="p1_1" source="p1_BM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_BL" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="1570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e57" edge="1" parent="p1_1" source="p1_BL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_D15" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="1390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e58" edge="1" parent="p1_1" source="p1_D15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_BU" value="封鎖">
+          <mxGeometry relative="1" x="0.03" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="1325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e59" edge="1" parent="p1_1" source="p1_D15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_BD" value="解除封鎖">
+          <mxGeometry relative="1" x="0.09" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="1455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e60" edge="1" parent="p1_1" source="p1_BU" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_B16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="1325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e61" edge="1" parent="p1_1" source="p1_BD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_B16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="1455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e62" edge="1" parent="p1_1" source="p1_B16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1_BOP" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="1390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="成效與月報">
+    <mxGraphModel dx="2577" dy="1559" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2540" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="p2_0" />
+        <mxCell id="p2_1" parent="p2_0" />
+        <mxCell id="p2_title" parent="p2_1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#222222;" value="&lt;b&gt;頁 2｜成效與月報（PRD v1.0 第 15 章步驟 13～14）&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="2000" x="20" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_desc" parent="p2_1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#444444;" value="系統每天依發送後的到店與購買紀錄判定成效；每月第一個上班日由程式算出月報，AI 只寫三點觀察，數字比對後直接交付，不設確認點。&lt;br&gt;入口：頁 1 步驟 11（每天）；頁 3 上線前月份重算後也接到 14b。" vertex="1">
+          <mxGeometry height="70" width="2400" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg" parent="p2_1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;fontSize=11;fillColor=#FFFFFF;strokeColor=#999999;" value="&lt;b&gt;圖例&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="576" x="1940" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg0" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;fontSize=10;" value="✋ 人工確認點（要等人）" vertex="1">
+          <mxGeometry height="24" width="176" x="1950" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg1" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;" value="人工操作（不卡流程）" vertex="1">
+          <mxGeometry height="24" width="176" x="2138" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg2" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" value="系統自動（規則程式）" vertex="1">
+          <mxGeometry height="24" width="176" x="2326" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg3" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" value="AI（Gemini）只寫文字" vertex="1">
+          <mxGeometry height="24" width="176" x="1950" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg4" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;" value="LINE／外部" vertex="1">
+          <mxGeometry height="24" width="176" x="2138" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg5" parent="p2_1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=5;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;fontSize=10;" value="資料表" vertex="1">
+          <mxGeometry height="24" width="176" x="2326" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg6" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;fontSize=10;" value="規則未定案【待訪談／假設】" vertex="1">
+          <mxGeometry height="24" width="176" x="1950" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg7" parent="p2_1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;fontSize=10;" value="註記" vertex="1">
+          <mxGeometry height="24" width="176" x="2138" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lg8" parent="p2_1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;" value="接收／檢視（非人工操作）" vertex="1">
+          <mxGeometry height="24" width="176" x="2326" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lgline" parent="p2_1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#444444;" value="實線箭頭＝流程｜點線箭頭＝讀寫資料表｜虛線箭頭＝未定案的分支｜方塊第二行＝步驟編號｜規則編號" vertex="1">
+          <mxGeometry height="20" width="556" x="1950" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_ext2" parent="p2_1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#EEEEEE;strokeColor=#BBBBBB;fontColor=#777777;" value="第二階段功能（PRD 第 20 章 EXT-01～07）不在本圖" vertex="1">
+          <mxGeometry height="30" width="416" x="2100" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lane_sy" parent="p2_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="系統&lt;br&gt;（規則程式）" vertex="1">
+          <mxGeometry height="420" width="2520" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_NOTE13" parent="p2_lane_sy" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" value="發送失敗不算進成效；未綁定、人工發送照樣判定並算進分母&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;EFF-03、EFF-08&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="200" x="80" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_SNAP" parent="p2_lane_sy" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;dashPattern=8 4;" value="原始快照（最新）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;DATA-11【假設】&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="100" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_S13" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="每天：從最新原始快照讀到店與購買紀錄，判定成效&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF-01～EFF-08、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="80" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_D13" parent="p2_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="這則發送的&lt;br&gt;觸發是？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF-01&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_BR1" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;" value="發送隔天起 14 天內有打卡＝有效【待訪談】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF-01、EFF-04&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_BR2" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;" value="在到期日（含當天）以前續約＝有效【待訪談】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF-01、EFF-05&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_BR3" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="發送後 14 天內加購私教課（任何堂數）＝有效&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF-01、EFF-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="580" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_R13" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="判定結果：有效／無效／觀察中（判定日未到記觀察中；已回來直接算有效），回填判斷表&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF-02、EFF-07、DATA-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_JT" parent="p2_lane_sy" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" value="每日判斷表&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;判斷段｜回填段（DATA-12）&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="1100" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_M14a" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="每月第一個上班日：從判斷表算月報（主表、依發送狀態拆分、沒發原因表、附註快照日期）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14a｜RPT-01、RPT-02、RPT-08、16.5&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_D14c" parent="p2_lane_sy" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" value="觀察裡的數字&lt;br&gt;都出現在表上？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14c｜RPT-07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1580" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_NOAI" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;" value="不放 AI 觀察，觀察欄標示「本期 AI 觀察未通過數字檢查」【假設】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14c｜RPT-13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1580" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_M14d" parent="p2_lane_sy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="產生全館版和各分館版，直接交付；不放姓名、手機、會員編號&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14d｜RPT-03～RPT-05、RPT-07、NFR-03&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1830" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_NOTE14" parent="p2_lane_sy" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" value="月報不設確認點：不經行銷主管確認，也不會因為 AI 觀察延後交付&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;RPT-07、RPT-13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="220" x="2070" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lane_ai" parent="p2_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="AI（Gemini）&lt;br&gt;只寫文案和&lt;br&gt;月報觀察" vertex="1">
+          <mxGeometry height="140" width="2520" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_AI14b" parent="p2_lane_ai" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#E1D5E7;strokeColor=#9673A6;" value="只拿到不含個資的彙總表，寫三點觀察&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14b｜RPT-06&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1330" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_REGEN" parent="p2_lane_ai" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#E1D5E7;strokeColor=#9673A6;dashed=1;dashPattern=8 4;" value="AI 重新產生觀察，最多 2 次【假設】&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14c｜RPT-13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1580" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lane_ln" parent="p2_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="LINE 官方帳號" vertex="1">
+          <mxGeometry height="120" width="2520" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_L14e" parent="p2_lane_ln" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;" value="LINE 通知行銷主管與店長（附需要登入的網頁連結）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14e｜RPT-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lane_mg" parent="p2_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="行銷主管&lt;br&gt;（S03、王經理）" vertex="1">
+          <mxGeometry height="120" width="2520" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_MGR" parent="p2_lane_mg" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFFFFF;strokeColor=#666666;" value="登入看全館版月報，可下載 PDF&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14e｜RPT-05、RPT-12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="1830" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lane_sm" parent="p2_1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" value="店長（S04～S08）&lt;br&gt;只看自己分館" vertex="1">
+          <mxGeometry height="120" width="2520" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_SM" parent="p2_lane_sm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFFFFF;strokeColor=#666666;" value="登入只看自己分館的版本，可下載 PDF&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14e｜RPT-05、PERM-02&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="2080" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e01" edge="1" parent="p2_1" source="p2_SNAP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p2_S13" value="讀">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e02" edge="1" parent="p2_1" source="p2_S13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_D13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e03" edge="1" parent="p2_1" source="p2_D13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_BR1" value="生日／新會員／沉睡／到店減半">
+          <mxGeometry relative="1" x="-0.08" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e04" edge="1" parent="p2_1" source="p2_D13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_BR2" value="會籍到期">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e05" edge="1" parent="p2_1" source="p2_D13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_BR3" value="私教剩2堂">
+          <mxGeometry relative="1" x="0.36" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e06" edge="1" parent="p2_1" source="p2_BR1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_R13" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e07" edge="1" parent="p2_1" source="p2_BR2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_R13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e08" edge="1" parent="p2_1" source="p2_BR3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p2_R13" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e09" edge="1" parent="p2_1" source="p2_R13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_JT" value="回填">
+          <mxGeometry relative="1" x="-0.03" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e10" edge="1" parent="p2_1" source="p2_JT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_M14a" value="每月">
+          <mxGeometry relative="1" x="-0.03" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e11" edge="1" parent="p2_1" source="p2_M14a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_AI14b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e12" edge="1" parent="p2_1" source="p2_AI14b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_D14c" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="640" />
+              <mxPoint x="1555" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e13" edge="1" parent="p2_1" source="p2_D14c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_M14d" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e14" edge="1" parent="p2_1" source="p2_D14c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_REGEN" value="否（未滿 2 次）">
+          <mxGeometry relative="1" x="-0.43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e15" edge="1" parent="p2_1" source="p2_REGEN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2_D14c" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="640" />
+              <mxPoint x="1555" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e16" edge="1" parent="p2_1" source="p2_D14c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p2_NOAI" value="否（重新產生 2 次仍不通過）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e17" edge="1" parent="p2_1" source="p2_NOAI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=8 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_M14d" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1930" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e18" edge="1" parent="p2_1" source="p2_M14d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_L14e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e19" edge="1" parent="p2_1" source="p2_L14e" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_MGR" value="全館版">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e20" edge="1" parent="p2_1" source="p2_L14e" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2_SM" value="自己分館版">
+          <mxGeometry relative="1" x="-0.15" as="geometry">
+            <Array as="points">
+              <mxPoint x="2180" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="上線前月份（10 月）重算">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2540" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="p3_0" />
+        <mxCell id="p3_1" parent="p3_0" />
+        <mxCell id="p3_title" value="&lt;b&gt;頁 3｜上線前月份（10 月）重算（PRD v1.0 第 15 章步驟 17）&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#222222;" vertex="1" parent="p3_1">
+          <mxGeometry x="20" y="14" width="2000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_desc" value="10 月沒有快照和確認紀錄：系統依規則重算每天「應該發給誰」，再把實際發送紀錄逐筆回填，比對出錯發與漏發；成效只評估實際發出的訊息，接著產生 10 月月報。" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#444444;" vertex="1" parent="p3_1">
+          <mxGeometry x="20" y="50" width="2400" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg" value="&lt;b&gt;圖例&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;fontSize=11;fillColor=#FFFFFF;strokeColor=#999999;" vertex="1" parent="p3_1">
+          <mxGeometry x="1940" y="8" width="576" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg0" value="✋ 人工確認點（要等人）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="1950" y="32" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg1" value="人工操作（不卡流程）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="2138" y="32" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg2" value="系統自動（規則程式）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="2326" y="32" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg3" value="AI（Gemini）只寫文字" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="1950" y="62" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg4" value="LINE／外部" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="2138" y="62" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg5" value="資料表" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=5;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="2326" y="62" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg6" value="規則未定案【待訪談／假設】" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;dashPattern=8 4;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="1950" y="92" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg7" value="註記" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="2138" y="92" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lg8" value="接收／檢視（非人工操作）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;" vertex="1" parent="p3_1">
+          <mxGeometry x="2326" y="92" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lgline" value="實線箭頭＝流程｜點線箭頭＝讀寫資料表｜虛線箭頭＝未定案的分支｜方塊第二行＝步驟編號｜規則編號" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#444444;" vertex="1" parent="p3_1">
+          <mxGeometry x="1950" y="124" width="556" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ext2" value="第二階段功能（PRD 第 20 章 EXT-01～07）不在本圖" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#EEEEEE;strokeColor=#BBBBBB;fontColor=#777777;" vertex="1" parent="p3_1">
+          <mxGeometry x="2100" y="650" width="416" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lane_sy" value="系統&lt;br&gt;（規則程式）" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=56;fontSize=12;fontStyle=1;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#999999;" vertex="1" parent="p3_1">
+          <mxGeometry x="0" y="160" width="2520" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_IN" value="輸入：8 份資料檔（含 發送紀錄_1001-1031.csv）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="80" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_R1" value="以 10/1～10/31 每天為判斷日，依規則重算判斷段；沒有快照，到期日從購買紀錄推算，註明「依規則重算」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11、DATA-11、ELG-02、ELG-03&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="330" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_R2" value="七天限制看實際發送紀錄；9/24～9/30 沒有紀錄，當作沒發&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11、DATA-08&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="580" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_SR" value="發送紀錄&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;10 月實際發送（DATA-13）&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="600" y="290" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_R3" value="逐筆回填 10 月實際發送：「已發送」記成「人工發送」，來源記「上線前人工發送」&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11、DATA-09&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="830" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_JT" value="每日判斷表&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;判斷段｜回填段（DATA-12）&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="850" y="290" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_D17" value="判斷段和實際&lt;br&gt;發送一致？&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacing=2;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1080" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_WRONG" value="錯發：以「則」計算；算進發送數與成效，不算進沒發原因&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1080" y="20" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_MISS" value="漏發：以「人次」計算，回填「上線前未發」；不算進成效&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 17｜RPT-11、RPT-10&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1080" y="290" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_EFF3" value="依 EFF 計算 10 月成效，只評估實際發出的訊息&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 13｜EFF、RPT-11&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1330" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_RPT3" value="產生 10 月月報：註明「判斷依規則重算，發送依實際發送紀錄」，列出錯發則數和漏發人次&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14a｜RPT-11、16.5&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;spacing=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1580" y="150" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_TO2" value="接頁 2：步驟 14b～14e（AI 觀察→數字比對→交付）&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;步驟 14b～14e｜RPT-06、RPT-07、RPT-12&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1830" y="155" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_NOTE3a" value="漏發用「依規則可發、實際未發」的中性說法，請企業自行核對&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;RPT-11&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1580" y="28" width="200" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_NOTE3b" value="上線前沒有每日確認紀錄，所以這頁沒有確認點②&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot; color=&quot;#333333&quot;&gt;RPT-11&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#555555;spacing=4;" vertex="1" parent="p3_lane_sy">
+          <mxGeometry x="1820" y="28" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e01" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_IN" target="p3_R1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e02" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_R1" target="p3_R2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e03" value="讀" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_SR" target="p3_R2">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="p3_e04" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_R2" target="p3_R3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e05" value="回填" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#888888;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 3;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_R3" target="p3_JT">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="p3_e06" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_R3" target="p3_D17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e07" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_D17" target="p3_EFF3">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="p3_e08" value="否：實際有發，但判斷不可發或觸發不同" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_D17" target="p3_WRONG">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="p3_e09" value="否：判斷可發，但實際沒發" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_D17" target="p3_MISS">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="p3_e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_WRONG" target="p3_EFF3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_MISS" target="p3_RPT3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1680" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_EFF3" target="p3_RPT3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="p3_1" source="p3_RPT3" target="p3_TO2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

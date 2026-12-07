@@ -1,0 +1,10 @@
+{
+  "name": "fit360",
+  "private": true,
+  "description": "超派健身聚樂館 會員關懷系統（Google Sheets + Apps Script + LINE OA）",
+  "scripts": {
+    "test": "node test/check.js",
+    "test:data": "node test/check.js data && node test/integration.js data",
+    "push": "cd gas && clasp push && cd ../gas-webhook && clasp push"
+  }
+}
