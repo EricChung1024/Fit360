@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}月報{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">MONTHLY REPORT</span><h1 class="t-title">月報</h1></div>
+<p class="t-note cg-muted">每月第一個上班日自動產生上個月的月報，並用 LINE 通知主管與店長（RPT-01、RPT-12）。店長只看得到自己分館的版本（RPT-05）。</p>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">月份</th><th scope="col">版本</th><th scope="col">成效計算基準日</th><th scope="col">產生時間</th><th scope="col">下載</th></tr></thead><tbody>
+{% for r in reports %}<tr><th scope="row"><a href="/reports/{{ r.month }}{% if r.scope != '全館' %}?branch={{ r.scope }}{% endif %}">{{ r.month }}</a></th><td>{{ r.scope }}</td><td>{{ r.as_of }}</td><td>{{ r.created_at.astimezone().strftime('%Y-%m-%d %H:%M') }}</td><td><a href="/reports/{{ r.month }}/pdf{% if r.scope != '全館' %}?branch={{ r.scope }}{% endif %}">下載 PDF</a></td></tr>{% else %}<tr><td colspan="5">還沒有月報</td></tr>{% endfor %}
+</tbody></table></div>
+{% if user.role in ['行銷專員','行銷主管','系統維護者'] %}
+<form method="post" action="/reports/build" class="cg-px cg-section cg-row"><label class="cg-field"><span>重新產生某個月的月報</span><input type="month" name="month" required></label><button class="cg-px cg-btn" type="submit">產生 ›</button></form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}登入{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">SIGN IN</span><h1 class="t-title">登入</h1></div>
+{% if error %}<div class="cg-px cg-notice cg-error"><span>{{ error }}</span></div>{% endif %}
+<form method="post" action="/login" class="cg-px cg-section cg-stack" style="max-width:420px">
+  <label class="cg-field"><span>Email</span><input type="email" name="email" required autocomplete="username"></label>
+  <label class="cg-field"><span>密碼</span><input type="password" name="password" autocomplete="current-password" {% if not dev %}required{% endif %}></label>
+  <div><button class="cg-px cg-btn cg-btn--primary" type="submit">登入 ›</button></div>
+  <p class="t-note cg-muted">帳號由 Supabase 登入管理；職務與分館由系統維護者在「帳號」頁設定。權限依職務，不依人名（PERM-01）。</p>
+</form>
+{% if dev %}
+<section class="cg-px cg-section"><h2 class="t-section">本機測試登入</h2><p class="t-note cg-muted">只在 DEV_LOGIN=1 時出現，正式環境不會有。</p>
+<div class="cg-actions">{% for u in users %}<form method="post" action="/login"><input type="hidden" name="email" value="{{ u.email }}"><button class="cg-px cg-btn" type="submit">{{ u.name }}（{{ u.role }}{% if u.role == '店長' %}・{{ u.branch }}{% endif %}）</button></form>{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

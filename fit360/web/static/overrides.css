@@ -1,0 +1,38 @@
+/* 覆寫檔：設計系統檔案包沒有的部分（使用說明「開發中真的需要暫時調整，寫在自己的覆寫檔」）。
+   只用 care-grid.css 的變數，不寫死色碼。需要回報給設計系統維護者、等下一版納入：
+   1. 手機版：.cg-page 固定 1280px，專員要用手機確認（逐字稿 [08:43]），這裡改成最寬 1280px。
+   2. 導覽列、表單欄位（輸入框、下拉選單、文字框）沒有元件，這裡用現有 token 補上。 */
+html, body { margin: 0; background: var(--surface-0); }
+.cg-page { width: auto; max-width: 1280px; margin: 0 auto; }
+.cg-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2) var(--space-6); background: var(--surface-1); border-bottom: 1px solid var(--line); }
+.cg-nav a { color: var(--text-muted); text-decoration: none; padding: var(--space-1) var(--space-2); }
+.cg-nav a.is-on { color: var(--text); box-shadow: inset 0 -4px 0 var(--accent); }
+.cg a { color: var(--secondary); }
+.cg-field { display: grid; gap: var(--space-1); }
+.cg-field > span { font-size: 12px; color: var(--text-muted); }
+.cg input[type=text], .cg input[type=email], .cg input[type=password], .cg input[type=date], .cg input[type=month],
+.cg select, .cg textarea {
+  font: inherit; color: var(--text); background: var(--surface-0); border: 1px solid var(--line);
+  border-radius: var(--radius-0); padding: var(--space-2) var(--space-3);
+}
+.cg textarea { width: 100%; min-height: 84px; resize: vertical; }
+.cg input[type=file] { color: var(--text-muted); }
+.cg-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; }
+.cg-stack { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.cg-stack > * { min-width: 0; }
+.cg-table-wrap { overflow-x: auto; }
+.cg-blockcard { display: grid; grid-template-columns: minmax(140px, 170px) 1fr; gap: var(--space-4); align-items: center; padding: 10px var(--space-3); }
+.cg-section { padding: var(--space-3); }
+.cg-section > h2 { margin-bottom: var(--space-2); }
+.cg-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.cg-muted { color: var(--text-muted); }
+.cg-pre { white-space: pre-wrap; }
+@media (max-width: 760px) {
+  .cg-header { flex-wrap: wrap; padding: var(--space-2) var(--space-3); }
+  .cg-main { padding: var(--space-3); }
+  .cg-stats { grid-template-columns: 1fr !important; }
+  .cg-steps { grid-template-columns: 1fr !important; }
+  .cg-details { grid-template-columns: 1fr 1fr !important; }
+  .cg-blockcard { grid-template-columns: 1fr; }
+  .t-title { font-size: 24px; }
+}

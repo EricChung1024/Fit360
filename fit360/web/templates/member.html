@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}查會員{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">WHY NOT SENT</span><h1 class="t-title">查會員：為什麼沒收到</h1></div>
+<form method="get" action="/member" class="cg-px cg-section cg-row">
+  <label class="cg-field"><span>會員編號</span><input type="text" name="id" value="{{ id }}" placeholder="例如 M0410" required></label>
+  <label class="cg-field"><span>日期</span><input type="date" name="date" value="{{ D }}"></label>
+  <button class="cg-px cg-btn cg-btn--primary" type="submit">查詢 ›</button>
+</form>
+<p class="t-note cg-muted">只用會員編號查，這個畫面不顯示姓名（DATA-12）。資料來自那一天的每日判斷表，事後可以依同一份快照重算。</p>
+{% if denied %}<div class="cg-px cg-notice cg-error"><span>這位會員不屬於你的分館（PERM-02）。</span></div>
+{% elif id and not row %}<div class="cg-px cg-notice cg-info"><span>{{ D }} 沒有 {{ id }} 的判斷紀錄（那天可能還沒產生判斷表，或會員編號不對）。</span></div>
+{% elif row %}
+{% set sent = row.send_status in ['已發送','未綁定','人工發送'] %}
+{% if not row.triggers %}
+<div class="cg-px cg-notice cg-notice--lg cg-info"><p><strong>{{ D|md }} 沒有符合任何關懷</strong>{{ row.branch }} {{ row.member_id }} 在 {{ D|md }} 沒有符合任何關懷條件，所以這天本來就不會收到訊息。</p></div>
+{% elif sent %}
+<div class="cg-px cg-notice cg-notice--lg cg-ok">{{ icon('check') }}<p><strong>{{ D|md }} 有發送「{{ row.sent_trigger }}」（{{ row.send_status }}）</strong>{{ row.branch }} {{ row.member_id }} 於 {{ D|md }} 收到「{{ row.sent_trigger }}」關懷{% if row.send_status == '未綁定' %}，但沒有綁定 LINE，系統只有記錄{% endif %}。</p></div>
+{% else %}
+{% set why = row.reason or row.backfill_reason or ('發送失敗' if row.send_status == '發送失敗' else '') %}
+<div class="cg-px cg-notice cg-notice--lg cg-error">{{ icon('close') }}<p><strong>{{ D|md }} 不發送：{{ why }}</strong>{{ row.branch }} {{ row.member_id }} 在 {{ D|md }} 符合「{{ row.triggers|replace(',', '、') }}」，依規則{{ '沒有發送' }}，原因是「{{ why }}」{% if row.consent_status == '退訂' %}（同意狀態為退訂）{% endif %}。</p></div>
+{% endif %}
+{% set steps = [
+  ('資料異常', row.anomaly == '是', row.anomaly_note or '資料都看得懂'),
+  ('會籍失效', row.membership_valid != '是', row.membership_type ~ '｜到期日 ' ~ (row.expiry_date or '無') ~ '（' ~ row.expiry_source ~ '）'),
+  ('已退訂', row.consent_status == '退訂', '同意狀態：' ~ row.consent_status),
+  ('未同意', row.consent_status not in ['同意行銷', '退訂'], '同意狀態：' ~ row.consent_status),
+  ('七天內已發', row.sent_within_7d == '是', '最近一次關懷：' ~ (row.last_care_date or '七天內沒有')),
+] %}
+{% set ns = namespace(stopped=False) %}
+<ol class="cg-steps">
+{% for name, hit, note in steps %}
+  {% if ns.stopped %}<li class="cg-px is-skipped"><span class="cg-step-no">{{ '%02d' % loop.index }}</span><b>{{ name }}</b><small>不再檢查</small></li>
+  {% else %}<li class="cg-px {{ 'is-stopped' if hit else '' }}"><span class="cg-step-no">{{ '%02d' % loop.index }}</span><b>{{ name }}：{{ '是' if hit else '否' }}</b><small>{{ note }}</small></li>{% if hit %}{% set ns.stopped = True %}{% endif %}{% endif %}
+{% endfor %}
+</ol>
+<dl class="cg-px cg-details" style="--cg-cols:4">
+  <div><dt>分館</dt><dd>{{ row.branch }}</dd></div><div><dt>會籍類型</dt><dd>{{ row.membership_type }}</dd></div>
+  <div><dt>同意狀態</dt><dd>{{ row.consent_status }}{% if row.consent_same_day_multi == '是' %}（同日多筆）{% endif %}</dd></div><div><dt>最近一次關懷</dt><dd>{{ row.last_care_date or '沒有紀錄' }}</dd></div>
+  <div><dt>最後到店日</dt><dd>{{ row.last_visit_date or '資料期間沒有打卡' }}</dd></div><div><dt>到店天數（上個月／前一個月）</dt><dd>{{ row.visit_days_last_month }}／{{ row.visit_days_prev_month }} 天</dd></div>
+  <div><dt>符合的關懷</dt><dd>{{ row.triggers|replace(',', '、') or '無' }}</dd></div><div><dt>選定的關懷</dt><dd>{{ row.selected_trigger or '無' }}</dd></div>
+  <div><dt>沒發原因</dt><dd>{{ row.reason or row.backfill_reason or '—' }}</dd></div><div><dt>優先順序較低</dt><dd>{{ row.lower_triggers|replace(',', '、') or '—' }}</dd></div>
+  <div><dt>發送狀態</dt><dd>{{ row.send_status or '—' }}</dd></div><div><dt>成效</dt><dd>{{ row.effect_result or '—' }} {{ row.effect_basis or '' }}</dd></div>
+  <div><dt>LINE 綁定</dt><dd>{{ row.line_bound }}</dd></div><div><dt>判斷方式</dt><dd>{{ row.judge_mode }}</dd></div>
+  <div><dt>與實際發送比對</dt><dd>{{ row.mismatch or '—' }}</dd></div><div><dt>使用資料快照</dt><dd>{{ row.snapshot_date or '—' }}</dd></div>
+</dl>
+{% if history %}<section class="cg-stack"><h2 class="t-section">最近符合關懷的日子</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">判斷日</th><th scope="col">符合的關懷</th><th scope="col">可否發送</th><th scope="col">發送</th><th scope="col">成效</th></tr></thead><tbody>
+{% for h in history %}<tr><th scope="row"><a href="/member?id={{ id }}&date={{ h.judge_date }}">{{ h.judge_date }}</a></th><td>{{ h.triggers|replace(',', '、') }}</td><td>{{ '可發' if h.can_send == '是' else '不能發' }}<small>{{ h.reason }}</small></td><td>{{ h.send_status or '—' }}</td><td>{{ h.effect_result or '—' }}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% endif %}
+{% endblock %}

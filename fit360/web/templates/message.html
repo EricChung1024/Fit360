@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block body %}
+<div class="cg-px cg-notice cg-notice--lg cg-error">{{ icon('close') }}<p><strong>{{ title }}</strong>{{ text }}</p></div>
+<p><a href="javascript:history.back()">回上一頁</a></p>
+{% endblock %}

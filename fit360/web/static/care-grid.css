@@ -1,0 +1,228 @@
+/* 超派健身聚樂館 Design System v1.0 — care-grid.css
+   由 build.py 從 src/design-tokens.json 與 src/components.css 自動產生，請不要直接修改這個檔案。
+   預設為 dark 主題；其他主題在外層加 data-theme="id"，例如 data-theme="paper"。 */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
+
+:root, [data-theme="dark"] {
+  --surface-0: #0a0b0d;
+  --surface-1: #15171c;
+  --line: #2c3038;
+  --text: #f2f4f5;
+  --text-muted: #a3a9b3;
+  --secondary: #78f0e2;
+  --accent: #c9ff55;
+  --on-accent: #0a0b0d;
+  --kicker: var(--secondary);
+  --warn: #ffc24d;
+  --ok-bg: #13271f;
+  --ok-fg: #a9ffd0;
+  --error-bg: #35202a;
+  --error-fg: #ffb5bf;
+  --info-bg: #122a2b;
+  --info-fg: var(--secondary);
+  --cat-1: var(--secondary);
+  --cat-2: var(--accent);
+  --cat-3: var(--warn);
+  --cat-4: var(--error-fg);
+  --focus: var(--secondary);
+}
+[data-theme="paper"] {
+  --surface-0: #ffffff;
+  --surface-1: #f4f5f7;
+  --line: #c9ced6;
+  --text: #0a0b0d;
+  --text-muted: #4b5260;
+  --kicker: #0a5e57;
+  --ok-bg: #e3fbf1;
+  --ok-fg: #0e5a3a;
+  --error-bg: #fde8ec;
+  --error-fg: #8a1c2e;
+  --info-bg: #e0fbf8;
+  --info-fg: #0a5e57;
+  --cat-1: var(--secondary);
+  --cat-2: var(--accent);
+  --cat-3: var(--warn);
+  --cat-4: var(--error-fg);
+  --focus: #0a5e57;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-0: 0px;
+  --px-step: 4px;
+  --block-unit: 9px;
+  --day-cell: 8px;
+  --bar-unit: 5px;
+  --font-sans: "Inter", "Noto Sans TC", system-ui, sans-serif;
+  --font-tc: "Noto Sans TC", system-ui, sans-serif;
+}
+
+/* 字級樣式 */
+.t-stat { font-family: var(--font-sans); font-size: 48px; line-height: 1.02; font-weight: 900; font-variant-numeric: tabular-nums; }
+.t-title { font-family: var(--font-sans); font-size: 32px; line-height: 1.2; font-weight: 800; }
+.t-section { font-family: var(--font-sans); font-size: 19px; line-height: 1.3; font-weight: 700; }
+.t-body { font-family: var(--font-sans); font-size: 14px; line-height: 1.43; font-weight: 400; }
+.t-note { font-family: var(--font-sans); font-size: 12px; line-height: 1.45; font-weight: 400; }
+.t-label { font-family: var(--font-sans); font-size: 11px; line-height: 1.45; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* 超派健身聚樂館 Design System — 元件樣式
+   所有顏色、間距、像素格數都讀 tokens（--surface-0、--px-step…），不要在這裡寫死色碼。
+   class 一律以 cg- 開頭，避免和其他樣式衝突。 */
+
+/* 根容器：系統畫面包一層 .cg */
+.cg {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--text);
+  background: var(--surface-0);
+  font-variant-numeric: tabular-nums;
+}
+.cg *, .cg *::before, .cg *::after { box-sizing: border-box; }
+.cg :where(h1, h2, h3, h4, p, ol, ul, dl, dd, figure) { margin: 0; }
+.cg :where(a, button, [tabindex]):focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+
+/* 缺角像素外框：上下左右各推出一格 --px-step，四角自然缺一格。
+   換外框色：設定 --px-edge。外框佔位，所以元件外面要留 margin。 */
+.cg-px {
+  --px-edge: var(--line);
+  background: var(--surface-1);
+  box-shadow:
+    0 calc(-1 * var(--px-step)) 0 0 var(--px-edge),
+    0 var(--px-step) 0 0 var(--px-edge),
+    calc(-1 * var(--px-step)) 0 0 0 var(--px-edge),
+    var(--px-step) 0 0 0 var(--px-edge);
+  margin: var(--px-step);
+}
+.cg-px--accent { --px-edge: var(--accent); }
+
+/* 英文小標籤 */
+.cg-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--kicker);
+}
+
+/* 按鈕：.cg-btn 必須和 .cg-px 一起用 */
+.cg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 3px 8px;
+  color: var(--text);
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.cg-btn--primary { background: var(--accent); color: var(--on-accent); --px-edge: var(--accent); font-weight: 800; }
+.cg-btn--danger { color: var(--error-fg); }
+.cg-btn--lg { font-size: 14px; padding: 7px 12px; }
+
+/* 狀態晶片與語意色（晶片、提示列共用） */
+.cg-chip { display: inline-block; font-size: 12px; line-height: 1.45; padding: 2px 6px; }
+.cg-ok { background: var(--ok-bg); color: var(--ok-fg); --px-edge: var(--ok-bg); }
+.cg-error { background: var(--error-bg); color: var(--error-fg); --px-edge: var(--error-bg); }
+.cg-info { background: var(--info-bg); color: var(--info-fg); --px-edge: var(--info-bg); }
+.cg-warn { background: var(--warn); color: var(--on-accent); --px-edge: var(--warn); }
+
+/* 提示列：警示列、結論卡 */
+.cg-notice { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; font-weight: 700; }
+.cg-notice .cg-icon { margin-top: 2px; }
+.cg-notice p { margin-top: 2px; font-size: 12px; font-weight: 400; }
+.cg-notice--lg strong { font-size: 19px; line-height: 1.3; }
+
+/* 像素圖示：8×8 或 16×16 格的 SVG，fill="currentColor" */
+.cg-icon { width: 16px; height: 16px; flex: none; vertical-align: middle; }
+
+/* 摘要卡 */
+.cg-stat { display: grid; align-content: start; gap: 3px; padding: 9px 12px; }
+.cg-stat__label { font-size: 14px; }
+.cg-stat__value { font-size: 48px; line-height: 1.02; font-weight: 900; }
+.cg-stat__note { font-size: 12px; color: var(--text-muted); }
+.cg-stat--featured { --px-edge: var(--accent); }
+.cg-stat--featured .cg-stat__value { color: var(--accent); }
+.cg-stats { display: grid; gap: var(--space-2); grid-template-columns: repeat(var(--cg-cols, 3), minmax(0, 1fr)); }
+
+/* 方塊圖：一格代表一個單位，數字一定寫在圖例 */
+.cg-blocks { display: grid; grid-template-columns: repeat(var(--cg-per-row, 24), var(--block-unit)); gap: 2px; }
+.cg-blocks i, .cg-key i { display: inline-block; width: var(--block-unit); height: var(--block-unit); background: var(--c); }
+.cg-c1 { --c: var(--cat-1); }
+.cg-c2 { --c: var(--cat-2); }
+.cg-c3 { --c: var(--cat-3); }
+.cg-c4 { --c: var(--cat-4); }
+.cg-key { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 0; list-style: none; font-size: 12px; }
+.cg-key i { margin-inline-end: 4px; vertical-align: -1px; }
+[data-theme="paper"] .cg-blocks i, [data-theme="paper"] .cg-key i { outline: 1px solid var(--text); outline-offset: -1px; }
+
+/* 近 7 天方格：一天一格，收過關懷的那天填色 */
+.cg-days { display: inline-grid; grid-auto-flow: column; gap: 2px; vertical-align: middle; }
+.cg-days i { width: var(--day-cell); height: var(--day-cell); border: 1px solid var(--text-muted); }
+.cg-days i.is-on { background: var(--accent); border-color: var(--accent); }
+.cg-days-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+
+/* 成效率長條：20 格，每格 5%，四捨五入；數字永遠寫在左邊 */
+.cg-rate { display: inline-flex; align-items: center; gap: 5px; }
+.cg-rate b { font-variant-numeric: tabular-nums; }
+.cg-rate-bar { display: inline-grid; grid-auto-flow: column; gap: 1px; }
+.cg-rate-bar i { width: var(--bar-unit); height: 8px; background: var(--line); }
+.cg-rate-bar i.is-on { background: var(--secondary); }
+.cg-rate-bar--total i.is-on { background: var(--accent); }
+[data-theme="paper"] .cg-rate-bar i.is-on { background: var(--text); }
+
+/* 判定步驟條 */
+.cg-steps { display: grid; grid-template-columns: repeat(var(--cg-steps, 5), minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
+.cg-steps li { display: grid; align-content: start; gap: 2px; min-height: 88px; padding: 7px; }
+.cg-steps small { font-size: 12px; color: var(--text-muted); }
+.cg-step-no { font-size: 12px; color: var(--kicker); }
+.cg-steps .is-stopped { background: var(--error-bg); color: var(--error-fg); --px-edge: var(--error-bg); }
+.cg-steps .is-stopped .cg-step-no, .cg-steps .is-stopped small { color: var(--error-fg); }
+.cg-steps .is-skipped, .cg-steps .is-skipped .cg-step-no { color: var(--text-muted); }
+
+/* 資料表 */
+.cg-table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 12px; }
+.cg-table th, .cg-table td { padding: 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cg-table thead th { background: var(--surface-0); }
+.cg-table tbody tr:last-child > * { border-bottom: 0; }
+.cg-table .is-num { text-align: right; }
+.cg-table td small { display: block; color: var(--text-muted); }
+.cg-table-wrap { overflow: hidden; }
+
+/* 明細格（判斷明細） */
+.cg-details { display: grid; grid-template-columns: repeat(var(--cg-cols, 4), minmax(0, 1fr)); }
+.cg-details > div { padding: 6px 8px; border: 1px solid var(--line); }
+.cg-details dt { font-size: 12px; color: var(--text-muted); }
+.cg-details dd { font-weight: 600; }
+
+/* 文案草稿：AI 建議文案＋自動檢查＋未綁定提醒 */
+.cg-draft { display: grid; gap: 4px; font-size: 12px; }
+.cg-draft__checks { display: flex; flex-wrap: wrap; gap: 4px; }
+.cg-manual { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 6px; color: var(--warn); --px-edge: var(--warn); }
+[data-theme="paper"] .cg-manual { color: var(--text); }
+
+/* 系統頁首 */
+.cg-header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: 8px var(--space-6); background: var(--surface-1); border-bottom: 1px solid var(--line); }
+.cg-brand { display: flex; align-items: center; gap: var(--space-2); }
+.cg-brand b { display: block; font-size: 16px; }
+.cg-brand img { width: 40px; height: 40px; object-fit: contain; image-rendering: auto; }
+.cg-who { display: flex; align-items: center; gap: var(--space-6); font-size: 12px; color: var(--text-muted); }
+.cg-who b { color: var(--text); }
+
+/* 頁面骨架：1280px 畫布、12 欄、16px 欄距 */
+.cg-page { width: 1280px; }
+.cg-main { padding: var(--space-4) var(--space-6) var(--space-6); }
+.cg-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); }
+.cg-foot { margin-top: var(--space-2); font-size: 12px; color: var(--text-muted); }
+
+/* 文件主題（paper）：強調色在白紙上只能當色塊，數字改用主要文字色 */
+[data-theme="paper"] .cg-stat--featured .cg-stat__value { color: var(--text); }

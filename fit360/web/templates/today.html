@@ -1,0 +1,103 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}今日名單{% endblock %}
+{% block body %}
+{% if warn %}<div class="cg-px cg-notice cg-warn">{{ icon('alert') }}<span>{{ warn|join('、') }}，請確認資料是否完整。（只提醒，名單仍要經過下面的確認才會發送）</span></div>{% endif %}
+<div><span class="cg-kicker">LEVEL {{ '%02d.%02d' % (D.month, D.day) }} · SIX TRIGGERS</span><h1 class="t-title">今日名單</h1></div>
+
+{% if not rows %}
+<div class="cg-px cg-notice cg-info"><span>今天（{{ D|md }}）的名單還沒產生。請到「<a href="/upload">上傳資料</a>」上傳今天匯出的檔案。</span></div>
+{% else %}
+{% set pushable = can|selectattr('line_bound','equalto','是')|list|length %}
+<div class="cg-stats" style="--cg-cols:3">
+  <div class="cg-px cg-stat"><span class="cg-stat__label">符合至少一種關懷</span><strong class="cg-stat__value">{{ rows|length }} 人</strong><small class="cg-stat__note">其中 {{ multi }} 人同時符合兩種以上</small></div>
+  <div class="cg-px cg-stat cg-stat--featured"><span class="cg-stat__label">今天可發</span><strong class="cg-stat__value">{{ can|length }} 人</strong><small class="cg-stat__note">LINE 推播 {{ pushable }} 人｜未綁定、人工傳送 {{ unbound_can }} 人</small></div>
+  <div class="cg-px cg-stat"><span class="cg-stat__label">不能發</span><strong class="cg-stat__value">{{ cannot|length }} 人</strong><small class="cg-stat__note">每一個沒發，都記下原因</small></div>
+</div>
+
+{% if cannot and cannot|length <= 100 %}
+<section class="cg-px cg-blockcard">
+  <div><h2 class="t-section">不能發的原因</h2><span class="cg-kicker">1 BLOCK = 1 PERSON</span></div>
+  <div style="display:grid;gap:8px"><div class="cg-blocks" aria-hidden="true">{% for reason, n in reasons %}{% set c = 'cg-c' ~ ((loop.index0 % 4) + 1) %}{% for i in range(n) %}<i class="{{ c }}"></i>{% endfor %}{% endfor %}</div>
+  <ul class="cg-key">{% for reason, n in reasons %}<li><i class="cg-c{{ (loop.index0 % 4) + 1 }}"></i>{{ reason }} <b>{{ n }}</b></li>{% endfor %}</ul></div>
+</section>
+{% endif %}
+
+{% if flash %}<div class="cg-px cg-section"><h2 class="t-section">剛才的結果</h2><ul>{% for x in flash %}<li><span class="cg-px cg-chip {{ 'cg-ok' if x.ok else 'cg-error' }}">{{ '完成' if x.ok else '沒有發' }}</span> {{ x.member_id }} {{ x.msg }}</li>{% endfor %}</ul></div>{% endif %}
+
+<form method="post" action="/confirm" class="cg-stack">
+<section class="cg-stack">
+  <div><h2 class="t-section">待確認（{{ pending|length }} 人）</h2><p class="t-note cg-muted">每一則都要看過：可以改字、可以移除（要填原因），選「確認」才會發。發出去和記下來的都是改過的版本（FLOW-02、CON-06）。優惠由系統固定帶入，不能加碼（MSG-01）。</p></div>
+  {% if pending %}
+  <div class="cg-px cg-table-wrap"><table class="cg-table">
+  <thead><tr><th scope="col">會員編號</th><th scope="col">姓名</th><th scope="col">分館</th><th scope="col">符合的關懷</th><th scope="col">選定的關懷</th><th scope="col">文案草稿與自動檢查</th><th scope="col">近 7 天</th><th scope="col">動作</th></tr></thead>
+  <tbody>
+  {% for r in pending %}{% set mid = r.member_id %}
+  <tr id="m-{{ mid }}">
+    <th scope="row">{{ mid }}</th><td>{{ names.get(mid, '') }}</td><td>{{ r.branch }}</td>
+    <td>{{ r.triggers|replace(',', '、') }}</td>
+    <td>{{ r.selected_trigger }}<small><span class="cg-px cg-chip cg-ok">可發</span> {{ '已綁定 LINE' if r.line_bound == '是' else '未綁定 LINE' }}</small></td>
+    <td style="min-width:300px"><div class="cg-draft">
+      <textarea name="text_{{ mid }}" aria-label="{{ mid }} 的文案" data-copy="{{ mid }}">{{ r.text or '' }}</textarea>
+      <div class="cg-draft__checks">
+        <span class="cg-px cg-chip {{ 'cg-ok' if (r.check_result or '').startswith('檢查通過') else 'cg-error' }}">{{ r.check_result or '尚未產生文案' }}</span>
+        <span class="cg-px cg-chip cg-info">優惠已鎖定：{{ offers[r.selected_trigger] }}</span>
+        {% if r.draft_source == '範本' %}<span class="cg-px cg-chip cg-warn">已改用範本</span>{% endif %}
+      </div>
+      {% if r.line_bound != '是' %}<div class="cg-px cg-manual">此會員尚未綁定 LINE，系統無法自動發送，需人工傳送。會員完成綁定後即可自動推播（EXT-04）。<button class="cg-px cg-btn" type="button" data-copy-btn="{{ mid }}">複製文案</button></div>{% endif %}
+      <div><button class="cg-px cg-btn" type="submit" formaction="/regenerate" name="member_id" value="{{ mid }}" formnovalidate>重新產生</button></div>
+    </div></td>
+    <td>{% set d = days.get(mid, []) %}<span class="cg-days-label"><span class="cg-days" aria-hidden="true">{% for i in range(7, 0, -1) %}<i class="{{ 'is-on' if i in d else '' }}"></i>{% endfor %}</span> {{ d|length }} 則</span></td>
+    <td><fieldset style="border:0;padding:0;display:grid;gap:4px"><legend class="t-note cg-muted">{{ mid }}</legend>
+      <label><input type="radio" name="act_{{ mid }}" value="confirm" checked> 確認</label>
+      <label><input type="radio" name="act_{{ mid }}" value="remove"> 移除</label>
+      <label><input type="radio" name="act_{{ mid }}" value="later"> 先不處理</label>
+      <input type="text" name="reason_{{ mid }}" placeholder="移除原因" aria-label="{{ mid }} 移除原因">
+    </fieldset></td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% set pend_push = pending|selectattr('line_bound','equalto','是')|list|length %}
+  <div class="cg-actions"><button class="cg-px cg-btn cg-btn--primary cg-btn--lg" type="submit">確認名單並發送 ›</button>
+  <span class="cg-muted">選「確認」的會員：已綁定的 {{ pend_push }} 則用 LINE 推播，未綁定的 {{ pending|length - pend_push }} 則只記錄、需人工傳送。發送前系統會用最新資料再檢查一次資格（FLOW-05）。</span></div>
+  {% else %}<p class="cg-muted">今天的可發名單都處理完了。</p>{% endif %}
+</section>
+</form>
+
+{% set done = can|rejectattr('send_status','none')|list + can|selectattr('send_status','none')|selectattr('staff_action')|list %}
+{% if done %}
+<section class="cg-stack"><h2 class="t-section">已處理（{{ done|length }} 人）</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">會員編號</th><th scope="col">姓名</th><th scope="col">關懷</th><th scope="col">專員動作</th><th scope="col">結果</th><th scope="col">確認者</th></tr></thead><tbody>
+{% for r in done %}<tr><th scope="row">{{ r.member_id }}</th><td>{{ names.get(r.member_id,'') }}</td><td>{{ r.selected_trigger }}</td><td>{{ r.staff_action or '' }}{% if r.remove_reason %}<small>{{ r.remove_reason }}</small>{% endif %}</td>
+<td>{% if r.send_status %}<span class="cg-px cg-chip {{ 'cg-error' if r.send_status == '發送失敗' else 'cg-ok' }}">{{ r.send_status }}</span>{% if r.fail_reason %}<small>{{ r.fail_reason }}</small>{% endif %}{% else %}<span class="cg-px cg-chip cg-error">沒有發</span><small>{{ r.backfill_reason }}</small>{% endif %}</td><td>{{ r.confirmed_by or '' }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endif %}
+
+{% if unbound_today %}
+<form method="post" action="/manual" id="manual" class="cg-stack">
+<div><h2 class="t-section">人工傳送（{{ unbound_today|length }} 人）</h2><p class="t-note cg-muted">這些會員沒有綁定 LINE。請複製文案用原本的方式傳送，傳完勾選再按「標記人工發送」。只能在今天標記，明天產生新名單就截止（SEND-05、SEND-06）。</p></div>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">會員編號</th><th scope="col">姓名</th><th scope="col">分館</th><th scope="col">文案</th><th scope="col">已傳送</th></tr></thead><tbody>
+{% for r in unbound_today %}<tr><th scope="row">{{ r.member_id }}</th><td>{{ names.get(r.member_id,'') }}</td><td>{{ r.branch }}</td>
+<td><div class="cg-draft"><div id="sent-{{ r.member_id }}">{{ r.text }}</div><div><button class="cg-px cg-btn" type="button" data-copy-sent="{{ r.member_id }}">複製文案</button></div></div></td>
+<td><label><input type="checkbox" name="mid" value="{{ r.member_id }}"> 已人工傳送</label></td></tr>{% endfor %}
+</tbody></table></div>
+<div><button class="cg-px cg-btn" type="submit">標記人工發送 ›</button></div>
+</form>
+{% endif %}
+
+<section class="cg-stack"><h2 class="t-section">今天不能發（{{ cannot|length }} 人）</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">會員編號</th><th scope="col">姓名</th><th scope="col">分館</th><th scope="col">符合的關懷</th><th scope="col">可否發送</th></tr></thead><tbody>
+{% for r in cannot %}<tr><th scope="row"><a href="/member?id={{ r.member_id }}&date={{ D }}">{{ r.member_id }}</a></th><td>{{ names.get(r.member_id,'') }}</td><td>{{ r.branch }}</td><td>{{ r.triggers|replace(',', '、') }}</td><td><span class="cg-px cg-chip cg-error">不能發</span><small>{{ r.reason }}{% if r.expired_but_active == '是' %}；過期但仍到店，請專員判斷{% endif %}</small></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endif %}
+<p class="cg-foot">名單由程式依固定規則計算，同一份資料、同一天重算結果一樣；AI 只寫文案建議。</p>
+{% endblock %}
+{% block script %}
+<script>
+document.querySelectorAll('[data-copy-btn]').forEach(b => b.addEventListener('click', () => {
+  const t = document.querySelector('[data-copy="' + b.dataset.copyBtn + '"]'); navigator.clipboard.writeText(t.value); b.textContent = '已複製';
+}));
+document.querySelectorAll('[data-copy-sent]').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('sent-' + b.dataset.copySent).textContent.trim()); b.textContent = '已複製';
+}));
+</script>
+{% endblock %}
