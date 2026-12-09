@@ -1,0 +1,21 @@
+# GitHub 自動測試（TECH-02）：每次 push 和 PR 都跑規則測試與資料庫流程測試。
+# 企業資料檔不放進 GitHub，驗收案例（AC-01～AC-15）在本機或設定 FIT360_DATA 後跑。
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: fit360_test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fit360_test
