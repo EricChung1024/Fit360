@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}會員關懷系統{% endblock %}｜超派健身聚樂館</title>
+<link rel="icon" href="/static/pixel-bunny-320.png">
+<link rel="stylesheet" href="/static/care-grid.css">
+<link rel="stylesheet" href="/static/overrides.css">
+</head>
+<body class="cg">
+<div class="cg-page">
+<header class="cg-header">
+  <div class="cg-brand"><img src="/static/pixel-bunny-320.png" alt="超派健身聚樂館 像素兔子"><div><b>超派健身聚樂館 會員關懷系統</b><span class="cg-kicker">CARE GRID</span></div></div>
+  <div class="cg-who"><span>判斷日 {{ today|zhdate }}</span>{% if user %}<b>{{ user.name }}（{{ user.role }}{% if user.role == '店長' %}・{{ user.branch }}{% endif %}）</b> <a href="/logout">登出</a>{% endif %}</div>
+</header>
+{% if nav %}<nav class="cg-nav" aria-label="主要頁面">{% for key, href, label in nav %}<a href="{{ href }}" class="{{ 'is-on' if path == href or (href != '/' and path.startswith(href)) else '' }}">{{ label }}</a>{% endfor %}</nav>{% endif %}
+<main class="cg-main cg-stack">
+{% block body %}{% endblock %}
+</main>
+</div>
+{% block script %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}帳號{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">ACCOUNTS</span><h1 class="t-title">帳號與職務</h1></div>
+<p class="t-note cg-muted">登入帳號在 Supabase 後台建立；這裡設定每個 Email 的職務與分館。權限依職務：行銷專員確認與發送、行銷主管看全館月報、店長只看自己分館（PERM-01～PERM-03）。</p>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">人員編號</th><th scope="col">姓名</th><th scope="col">Email</th><th scope="col">職務</th><th scope="col">所屬</th><th scope="col">動作</th></tr></thead><tbody>
+{% for u in users %}<tr><th scope="row">{{ u.staff_id }}</th><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.branch }}</td>
+<td><form method="post" action="/users"><input type="hidden" name="email" value="{{ u.email }}"><input type="hidden" name="staff_id" value="{{ u.staff_id }}"><input type="hidden" name="name" value="{{ u.name }}"><input type="hidden" name="role" value="{{ u.role }}"><button class="cg-px cg-btn cg-btn--danger" type="submit" name="delete" value="1">移除</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+<form method="post" action="/users" class="cg-px cg-section cg-row">
+  <label class="cg-field"><span>Email</span><input type="email" name="email" required></label>
+  <label class="cg-field"><span>人員編號</span><input type="text" name="staff_id" required size="5"></label>
+  <label class="cg-field"><span>姓名</span><input type="text" name="name" required size="8"></label>
+  <label class="cg-field"><span>職務</span><select name="role"><option>行銷專員</option><option>行銷主管</option><option>店長</option><option>系統維護者</option></select></label>
+  <label class="cg-field"><span>所屬</span><select name="branch"><option>總部</option><option>信義館</option><option>中山館</option><option>板橋館</option><option>新莊館</option><option>內湖館</option></select></label>
+  <button class="cg-px cg-btn cg-btn--primary" type="submit">新增或更新 ›</button>
+</form>
+{% endblock %}

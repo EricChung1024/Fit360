@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}上傳資料{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">STEP 01 · DAILY EXPORT</span><h1 class="t-title">上傳資料</h1></div>
+{% if flash %}
+  {% if flash.ok %}<div class="cg-px cg-notice cg-ok">{{ icon('check') }}<span>{{ flash.message or ('已收下：' ~ (flash.files or [])|join('、')) }}</span></div>
+  {% if flash.warnings %}<div class="cg-px cg-notice cg-warn">{{ icon('alert') }}<span>{{ flash.warnings|join('、') }}，請確認資料是否完整。</span></div>{% endif %}
+  {% else %}<div class="cg-px cg-notice cg-notice--lg cg-error">{{ icon('close') }}<p><strong>資料檔有問題，今天的名單沒有產生</strong>{{ (flash.errors or [])|join('；') }}</p></div>{% endif %}
+{% endif %}
+<form method="post" action="/upload" enctype="multipart/form-data" class="cg-px cg-section cg-stack">
+  <h2 class="t-section">今天匯出的檔案</h2>
+  <p class="t-note cg-muted">每天上傳 5 份：會員名冊、到店紀錄、會籍購買紀錄、私教上課紀錄、同意與退訂紀錄。分館與人員、LINE 綁定對照表有變動時才上傳；上線前的發送紀錄只在第一次上線時上傳（DATA-06）。檔案會原封不動存成今天的快照，之後只讀不改（DATA-11）。</p>
+  <input type="file" name="files" multiple accept=".csv,.xlsx" required>
+  <label><input type="checkbox" name="run" value="1" checked> 上傳後馬上產生今天的名單</label>
+  <div><button class="cg-px cg-btn cg-btn--primary" type="submit">上傳並產生名單 ›</button></div>
+</form>
+<div class="cg-row">
+<form method="post" action="/run" class="cg-px cg-section cg-stack"><h2 class="t-section">只產生今天的名單</h2><p class="t-note cg-muted">用最近一次上傳的檔案（沒重新上傳的沿用最近一版）。</p><div><button class="cg-px cg-btn" type="submit">產生名單 ›</button></div></form>
+<form method="post" action="/prelaunch" class="cg-px cg-section cg-stack"><h2 class="t-section">上線前月份重算</h2><p class="t-note cg-muted">依規則重算該月每一天，回填實際發送紀錄，標出錯發與漏發，再產生該月月報（RPT-11）。</p>
+<div class="cg-row"><label class="cg-field"><span>月份</span><input type="month" name="month" value="2026-10"></label><button class="cg-px cg-btn" type="submit">重算 ›</button></div></form>
+</div>
+<section class="cg-stack"><h2 class="t-section">最近上傳的快照</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">快照日期</th><th scope="col">檔案</th><th scope="col" class="is-num">列數</th><th scope="col">最後資料日期</th><th scope="col">上傳者</th></tr></thead><tbody>
+{% for s in snaps %}<tr><th scope="row">{{ s.snapshot_date }}</th><td>{{ FILES[s.kind].label }}<small>{{ s.filename }}</small></td><td class="is-num">{{ s.row_count }}</td><td>{{ s.last_date or '' }}</td><td>{{ s.uploaded_by }}</td></tr>{% else %}<tr><td colspan="5">還沒有上傳過</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="cg-stack"><h2 class="t-section">執行紀錄</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">時間</th><th scope="col">判斷日</th><th scope="col">項目</th><th scope="col">結果</th></tr></thead><tbody>
+{% for l in logs %}<tr><th scope="row">{{ l.at.astimezone().strftime('%m/%d %H:%M') }}</th><td>{{ l.judge_date or '' }}</td><td>{{ l.kind }}<small>{{ l.by_user }}</small></td><td>{{ l.result }}<small>{{ l.detail }}</small></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

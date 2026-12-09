@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}設定{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">SETTINGS</span><h1 class="t-title">設定</h1></div>
+{% if flash %}<div class="cg-px cg-notice cg-ok"><span>{{ flash }}</span></div>{% endif %}
+<form method="post" action="/settings" class="cg-stack">
+<section class="cg-px cg-section cg-stack"><h2 class="t-section">判斷日（今天）</h2>
+<p class="t-note cg-muted">題目設定的今天是 2026-11-02；換一個日期也能跑（NFR-02）。留空＝真實的今天（正式上線用）。</p>
+<label class="cg-field" style="max-width:220px"><span>今天</span><input type="date" name="today" value="{{ cfg.today }}"></label></section>
+<section class="cg-px cg-section cg-stack"><h2 class="t-section">優惠與固定範本</h2>
+<p class="t-note cg-muted">優惠一句話會原封不動放進文案，不能加碼（MSG-01）。範本在 AI 三次都沒通過檢查時使用，可用 {稱謂}{分館}{課程}{優惠}，結尾的退訂句由系統補上（MSG-12）。</p>
+{% for t in triggers %}<div class="cg-row"><label class="cg-field" style="min-width:220px"><span>{{ t }}：優惠</span><input type="text" name="offer_{{ t }}" value="{{ cfg.offers[t] }}"></label>
+<label class="cg-field" style="flex:1;min-width:280px"><span>{{ t }}：範本</span><input type="text" name="tpl_{{ t }}" value="{{ cfg.templates[t] }}"></label></div>{% endfor %}</section>
+<section class="cg-px cg-section cg-stack"><h2 class="t-section">假日表</h2>
+<p class="t-note cg-muted">週六日以外不上班的日子（國定假日與補假），一行一個 YYYY-MM-DD。用來找「每月第一個上班日」（TRG-09）。請依行政院人事行政總處公告確認。</p>
+<textarea name="holidays" rows="6">{{ cfg.holidays|join('\n') }}</textarea></section>
+<section class="cg-px cg-section cg-stack"><h2 class="t-section">天數門檻</h2>
+<p class="t-note cg-muted">改規則數字需要行銷主管同意，只有行銷主管能改（PERM-05）。</p>
+<div class="cg-row">{% for k, label in [('days_expiry_ahead','會籍到期前幾天'),('days_new_member','入會後幾天'),('days_dormant','幾天沒來算很久沒來'),('drop_min_prev_days','前一個月至少到店幾天'),('days_limit','幾天內最多一則'),('eff_days','成效看幾天')] %}
+<label class="cg-field"><span>{{ label }}</span><input type="text" name="{{ k }}" value="{{ cfg[k] }}" {% if user.role != '行銷主管' %}disabled{% endif %} size="4"></label>{% endfor %}</div></section>
+<div><button class="cg-px cg-btn cg-btn--primary" type="submit">儲存設定 ›</button></div>
+</form>
+{% endblock %}

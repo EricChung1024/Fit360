@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_icons.html" import rate %}
+{% block title %}成效明細{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">EFFECT · 14 DAYS</span><h1 class="t-title">成效明細 {{ month }}{% if user.role == '店長' %}（{{ user.branch }}）{% endif %}</h1></div>
+<form method="get" class="cg-row"><label class="cg-field"><span>月份</span><input type="month" name="month" value="{{ month }}"></label><button class="cg-px cg-btn" type="submit">查詢</button></form>
+<div class="cg-stats" style="--cg-cols:4">
+  <div class="cg-px cg-stat"><span class="cg-stat__label">發送數</span><strong class="cg-stat__value">{{ sent|length }} 則</strong><small class="cg-stat__note">含人工發送與未綁定</small></div>
+  <div class="cg-px cg-stat"><span class="cg-stat__label">已判定</span><strong class="cg-stat__value">{{ ok + ng }} 則</strong><small class="cg-stat__note">有效 {{ ok }}、無效 {{ ng }}</small></div>
+  <div class="cg-px cg-stat cg-stat--featured"><span class="cg-stat__label">成效率</span><strong class="cg-stat__value">{{ rate }}</strong><small class="cg-stat__note">成效率＝有效 ÷ 已判定</small></div>
+  <div class="cg-px cg-stat"><span class="cg-stat__label">觀察中</span><strong class="cg-stat__value">{{ wait }} 則</strong><small class="cg-stat__note">判定日還沒到，不計入成效率</small></div>
+</div>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">會員編號</th><th scope="col">發送日</th><th scope="col">分館</th><th scope="col">觸發</th><th scope="col">發送狀態</th><th scope="col">判定日</th><th scope="col">結果</th><th scope="col">判定依據</th></tr></thead><tbody>
+{% for r in rows %}<tr><th scope="row"><a href="/member?id={{ r.member_id }}&date={{ r.judge_date }}">{{ r.member_id }}</a></th><td>{{ r.judge_date }}</td><td>{{ r.branch }}</td><td>{{ r.sent_trigger or r.selected_trigger }}</td><td>{{ r.send_status }}{% if r.mismatch and r.mismatch != '否' %}<small>{{ r.mismatch }}</small>{% endif %}</td><td>{{ r.effect_due or '—' }}</td>
+<td>{% if r.effect_result %}<span class="cg-px cg-chip {{ 'cg-ok' if r.effect_result == '有效' else ('cg-error' if r.effect_result == '無效' else 'cg-info') }}">{{ r.effect_result }}</span>{% else %}—{% endif %}</td><td>{{ r.effect_basis or '' }}</td></tr>{% else %}<tr><td colspan="8">這個月沒有發送紀錄</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

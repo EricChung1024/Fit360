@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}待處理{% endblock %}
+{% block body %}
+<div><span class="cg-kicker">TO DO</span><h1 class="t-title">待處理</h1></div>
+<section class="cg-stack"><h2 class="t-section">資料異常（確認點①）</h2>
+<p class="t-note cg-muted">資料看不懂、或同一天有多筆同意／退訂的會員，系統不會發送，請確認並在會員系統修正後按「已處理」（DATA-07、CON-03）。這裡可以看原始值。</p>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">會員編號</th><th scope="col">判斷日</th><th scope="col">分館</th><th scope="col">問題</th><th scope="col">原始值</th><th scope="col">動作</th></tr></thead><tbody>
+{% for q in quarantine %}<tr><th scope="row">{{ q.member_id }}</th><td>{{ q.judge_date }}</td><td>{{ q.branch }}</td><td>{{ q.problem }}</td><td><small>{{ q.raw or '' }}</small></td>
+<td><form method="post" action="/todo/quarantine"><input type="hidden" name="judge_date" value="{{ q.judge_date }}"><input type="hidden" name="member_id" value="{{ q.member_id }}"><button class="cg-px cg-btn" type="submit">已處理</button></form></td></tr>{% else %}<tr><td colspan="6">沒有資料異常</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="cg-stack"><h2 class="t-section">LINE 封鎖／解除封鎖：請到會員系統登錄</h2>
+<p class="t-note cg-muted">系統收到 LINE 通知後已自動記錄（封鎖＝退訂；解除封鎖＝恢復封鎖前的同意狀態）。請到會員系統登錄同樣的異動，讓兩邊名單一致，登錄完按「已登錄」（CON-07～CON-09）。</p>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">會員編號</th><th scope="col">日期</th><th scope="col">事件</th><th scope="col">請登錄</th><th scope="col">動作</th></tr></thead><tbody>
+{% for b in blocks %}<tr><th scope="row">{{ b.member_id }}</th><td>{{ b.date }}</td><td>{{ b.source }}</td><td>{{ b.action }}</td><td><form method="post" action="/todo/consent"><input type="hidden" name="id" value="{{ b.id }}"><button class="cg-px cg-btn" type="submit">已登錄</button></form></td></tr>{% else %}<tr><td colspan="5">沒有待登錄的異動</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="cg-stack"><h2 class="t-section">最近的 LINE 事件</h2>
+<p class="t-note cg-muted">不在綁定對照表的 userId 也會列在這裡，可以拿來填 LINE 綁定對照表（測試會員綁定自己的 LINE）。會員回覆「退訂」目前只記錄、請專員處理；自動處理屬第二階段（EXT-01）。</p>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">時間</th><th scope="col">事件</th><th scope="col">LINE userId</th><th scope="col">內容</th><th scope="col">處理結果</th></tr></thead><tbody>
+{% for e in events %}<tr><th scope="row">{{ e.received_at.astimezone().strftime('%m/%d %H:%M') }}</th><td>{{ e.event }}</td><td><small>{{ e.line_user_id }}</small></td><td>{{ e.text or '' }}</td><td>{{ e.result }}</td></tr>{% else %}<tr><td colspan="5">還沒有收到事件</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

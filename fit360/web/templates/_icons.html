@@ -1,0 +1,16 @@
+{# 8×8 像素圖示（設計系統 PixelIcon 的格子圖） #}
+{% macro icon(name) -%}
+{%- set g = {
+ 'alert': ['...##...','...##...','...##...','...##...','...##...','........','...##...','........'],
+ 'close': ['........','.#....#.','..#..#..','...##...','...##...','..#..#..','.#....#.','........'],
+ 'download': ['...##...','...##...','...##...','.#.##.#.','..####..','...##...','........','.######.'],
+ 'check': ['........','......##','.....##.','#...##..','##.##...','.###....','..#.....','........'],
+}[name] -%}
+<svg class="cg-icon" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">{% for row in g %}{% set y = loop.index0 %}{% for ch in row %}{% if ch == '#' %}<rect x="{{ loop.index0 }}" y="{{ y }}" width="1" height="1"/>{% endif %}{% endfor %}{% endfor %}</svg>
+{%- endmacro %}
+{% macro rate(text, total=False) -%}
+{%- if text == '不適用' %}<span class="cg-rate"><b>不適用</b></span>{% else -%}
+{%- set n = ((text|replace('%','')|float) / 5)|round|int -%}
+<span class="cg-rate"><b>{{ text }}</b><span class="cg-rate-bar{% if total %} cg-rate-bar--total{% endif %}" aria-hidden="true">{% for i in range(20) %}<i class="{{ 'is-on' if i < n else '' }}"></i>{% endfor %}</span></span>
+{%- endif %}
+{%- endmacro %}

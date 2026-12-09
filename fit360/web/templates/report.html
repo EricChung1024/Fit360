@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% from "_icons.html" import icon, rate %}
+{% block title %}{{ rep.month }} 月報{% endblock %}
+{% block body %}
+{% set tot = rep.by_trigger[-1] %}
+<div class="cg-row" style="justify-content:space-between"><div><span class="cg-kicker">MONTHLY REPORT · {{ rep.month }}</span><h1 class="t-title">{{ rep.month }} 會員關懷月報｜{{ rep.branch }}</h1></div>
+<div class="cg-actions"><span class="cg-px cg-chip cg-info">資料快照 {{ rep.snapshot_date or '未記錄' }}</span><span class="cg-px cg-chip cg-info">{{ rep.branch }}版</span>
+<a class="cg-px cg-btn" href="/reports/{{ rep.month }}/pdf{% if rep.branch != '全館' %}?branch={{ rep.branch }}{% endif %}">{{ icon('download') }} 下載 PDF</a></div></div>
+{% if user.role != '店長' and branches %}<p class="t-note">切換版本：<a href="/reports/{{ rep.month }}">全館</a>{% for b in branches %}｜<a href="/reports/{{ rep.month }}?branch={{ b }}">{{ b }}</a>{% endfor %}</p>{% endif %}
+<div class="cg-stats" style="--cg-cols:5">
+  <div class="cg-px cg-stat"><span class="cg-stat__label">發送</span><strong class="cg-stat__value">{{ tot['發送數'] }} 則</strong><small class="cg-stat__note">含人工發送與未綁定</small></div>
+  <div class="cg-px cg-stat"><span class="cg-stat__label">已判定</span><strong class="cg-stat__value">{{ tot['已判定'] }} 則</strong><small class="cg-stat__note">判定日已到或已回來</small></div>
+  <div class="cg-px cg-stat"><span class="cg-stat__label">有效</span><strong class="cg-stat__value">{{ tot['有效'] }} 則</strong><small class="cg-stat__note">無效 {{ tot['無效'] }} 則</small></div>
+  <div class="cg-px cg-stat cg-stat--featured"><span class="cg-stat__label">成效率</span><strong class="cg-stat__value">{{ tot['成效率'] }}</strong><small class="cg-stat__note">成效率＝有效 ÷ 已判定</small></div>
+  <div class="cg-px cg-stat"><span class="cg-stat__label">觀察中</span><strong class="cg-stat__value">{{ tot['觀察中'] }} 則</strong><small class="cg-stat__note">不計入成效率</small></div>
+</div>
+<section class="cg-px cg-section"><h2 class="t-section">AI 三點觀察</h2><p class="t-note cg-muted">AI 只拿到下面不含個資的彙總表；觀察裡的數字已和表格比對{% if not r.obs_ok %}（本期沒有通過或沒有產生）{% endif %}。</p><p class="cg-pre">{{ r.observations }}</p></section>
+<section class="cg-stack"><h2 class="t-section">依關懷類型</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">關懷類型</th><th scope="col" class="is-num">發送</th><th scope="col" class="is-num">有效</th><th scope="col" class="is-num">無效</th><th scope="col" class="is-num">觀察中</th><th scope="col">成效率</th></tr></thead><tbody>
+{% for x in rep.by_trigger %}<tr><th scope="row">{{ x['關懷類型'] }}</th><td class="is-num">{{ x['發送數'] }}</td><td class="is-num">{{ x['有效'] }}</td><td class="is-num">{{ x['無效'] }}</td><td class="is-num">{{ x['觀察中'] }}</td><td>{{ rate(x['成效率'], loop.last) }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% if rep.by_branch|length > 1 %}<section class="cg-stack"><h2 class="t-section">依分館</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">分館</th><th scope="col" class="is-num">發送</th><th scope="col" class="is-num">有效</th><th scope="col" class="is-num">無效</th><th scope="col" class="is-num">觀察中</th><th scope="col">成效率</th></tr></thead><tbody>
+{% for x in rep.by_branch %}<tr><th scope="row">{{ x['分館'] }}</th><td class="is-num">{{ x['發送數'] }}</td><td class="is-num">{{ x['有效'] }}</td><td class="is-num">{{ x['無效'] }}</td><td class="is-num">{{ x['觀察中'] }}</td><td>{{ rate(x['成效率']) }}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+<section class="cg-stack"><h2 class="t-section">分館 × 關懷類型</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">分館</th><th scope="col">關懷類型</th><th scope="col" class="is-num">發送</th><th scope="col" class="is-num">有效</th><th scope="col" class="is-num">已判定</th><th scope="col" class="is-num">觀察中</th><th scope="col">成效率</th></tr></thead><tbody>
+{% for x in rep.matrix %}<tr><th scope="row">{{ x['分館'] }}</th><td>{{ x['關懷類型'] }}</td><td class="is-num">{{ x['發送數'] }}</td><td class="is-num">{{ x['有效'] }}</td><td class="is-num">{{ x['已判定'] }}</td><td class="is-num">{{ x['觀察中'] }}</td><td>{{ x['成效率'] }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="cg-stack"><h2 class="t-section">依發送狀態</h2>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">發送狀態</th><th scope="col" class="is-num">發送</th><th scope="col" class="is-num">有效</th><th scope="col" class="is-num">無效</th><th scope="col" class="is-num">觀察中</th><th scope="col">成效率</th></tr></thead><tbody>
+{% for x in rep.by_status %}<tr><th scope="row">{{ x['發送狀態'] }}</th><td class="is-num">{{ x['發送數'] }}</td><td class="is-num">{{ x['有效'] }}</td><td class="is-num">{{ x['無效'] }}</td><td class="is-num">{{ x['觀察中'] }}</td><td>{{ x['成效率'] }}</td></tr>{% endfor %}
+</tbody></table></div><p class="t-note cg-muted">發送失敗 {{ rep.failed }} 則，不算發送也不算成效（EFF-08）。</p></section>
+<section class="cg-stack"><h2 class="t-section">沒發的原因</h2>
+<p class="t-note cg-muted">符合至少一種關懷 {{ rep.counts['符合人次'] }} 人次＝發出 {{ rep.counts['發出'] }}＋沒發 {{ rep.counts['沒發'] }}。一人一天算 1 人次，括號內是不重複人數。</p>
+<div class="cg-px cg-table-wrap"><table class="cg-table"><thead><tr><th scope="col">分館</th>{% for c in rep.reason_cols %}<th scope="col" class="is-num">{{ c }}</th>{% endfor %}<th scope="col" class="is-num">小計</th><th scope="col" class="is-num">優先順序較低（筆）</th></tr></thead><tbody>
+{% for x in rep.reasons %}<tr><th scope="row">{{ x['分館'] }}</th>{% for c in rep.reason_cols %}<td class="is-num">{{ x[c]['人次'] }}<small>{{ x[c]['人數'] }} 人</small></td>{% endfor %}<td class="is-num">{{ x['小計']['人次'] }}<small>{{ x['小計']['人數'] }} 人</small></td><td class="is-num">{{ x['優先順序較低'] }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="cg-px cg-section"><h2 class="t-section">說明</h2><ul>{% for n in rep.notes %}<li class="t-note">{{ n }}</li>{% endfor %}</ul></section>
+{% endblock %}
