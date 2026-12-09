@@ -95,7 +95,7 @@ create table if not exists send_log (
   manual_marked_by text, manual_marked_at timestamptz
 );
 -- 同一位會員同一天只能送出一次（FLOW-06：避免兩位專員重複按發送）
-create unique index if not exists send_log_once on send_log (send_date, member_id) where status <> '發送失敗';
+create unique index if not exists send_log_once on send_log (send_date, member_id) where status <> '發送失敗';  -- 失敗原因另存 fail_reason
 
 -- 系統記錄的 LINE 封鎖／解除封鎖（CON-07～CON-09），和同意與退訂紀錄一起判斷最新一筆。
 create table if not exists consent_line (
